@@ -1,5 +1,5 @@
 // Swim Meet Scorer offline cache. Change VERSION whenever any file changes.
-const VERSION='swim-scorer-v1';
+const VERSION='swim-scorer-v2';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
 const EXTRA=[
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',

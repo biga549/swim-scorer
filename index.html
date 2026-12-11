@@ -93,6 +93,23 @@ tfoot td{font-weight:700;font-size:20px;border-bottom:0;font-family:"Barlow Cond
 .cet{display:flex;gap:5px}.cet{width:154px}.cet button{flex:1;min-height:42px;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;font-size:14px}
 .cet button[aria-pressed=true]{background:#e8730c;border-color:#e8730c;color:#fff}
 .dqlist{margin:4px 0 6px;padding:8px 12px;border:2px dashed var(--rope);border-radius:12px}.dqlist b{color:var(--rope)}.dqlist div{font-weight:600;border-left:5px solid var(--tc);padding-left:8px;margin-top:4px}
+.lanes2{margin:0;padding:12px}.lanes2 h3{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}.lanes2 h3 b{color:var(--ink)}
+.lhd,.lr{display:grid;grid-template-columns:minmax(0,1fr) 120px 96px;gap:6px;align-items:center}
+.lhd.norel,.lr.norel{grid-template-columns:minmax(0,1fr) 96px}
+.lhd{font-size:12px;font-weight:600;color:var(--mute);padding:0 2px 4px}.lhd span:not(:first-child){text-align:center}
+.lr{padding:4px 0;border-top:1px solid var(--line)}
+.lr.ispend{background:color-mix(in srgb,#e8730c 12%,transparent)}.lr.isdq{background:color-mix(in srgb,var(--rope) 10%,transparent)}
+.lp{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:6px;min-height:52px;border:1px solid var(--line);border-left:7px solid var(--tc,var(--line));border-radius:11px;background:var(--bg);padding:0 10px 0 8px;text-align:left}
+.lp b{font-family:"Barlow Condensed";font-size:28px;line-height:1}.lp .st{display:flex;flex-direction:column;min-width:0;line-height:1.15}.lp .tn{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp .sub{display:flex;gap:6px;align-items:baseline;min-height:14px}.lp small{font-weight:700;color:var(--rope);font-size:11px}.lp small.pq{color:#c25e05}
+.lp .pl{font-size:13px;font-weight:700;color:var(--pool)}.lr.isdq .lp .pl{color:var(--rope)}
+.lp.used{background:var(--card);opacity:.7}.lp.off{opacity:.35;border-left-color:var(--line)}.lp:active{transform:scale(.98)}
+.lr .cet{width:auto;gap:4px}.lr .cet button{min-height:46px;min-width:0;padding:0}
+.dqcol{display:flex;justify-content:center}.dqcol .dqb{width:100%;min-height:46px}.dqb.on{background:var(--rope);border-color:var(--rope);color:#fff}
+.cf{display:flex;gap:4px;width:100%}.cfm{flex:1;min-width:0;padding:0;min-height:46px;border:0;border-radius:10px;background:#e8730c;color:#fff;font-weight:700;font-size:13px}.dsm{width:34px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700}
+.pc{color:#c25e05;font-weight:700}.pdr .box{border-color:#e8730c}
+.pnote{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#e8730c 15%,transparent);font-weight:600;font-size:14px}
+.sheet>.lanes2{grid-area:calls}
+@media(max-width:420px){.lhd,.lr{grid-template-columns:minmax(0,1fr) 104px 90px}.lhd.norel,.lr.norel{grid-template-columns:minmax(0,1fr) 90px}.lp{grid-template-columns:26px minmax(0,1fr);padding:0 6px}.lp b{font-size:24px}.lp .tn{font-size:14px}.cfm{font-size:12px}.dsm{width:30px}.lanes2{padding:10px}}
 .etrow{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 4px;font-size:14px;font-weight:600;color:var(--mute)}
 .etrow button{min-height:38px;min-width:64px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;font-size:14px}
 .etrow button[aria-pressed=true]{background:#e8730c;border-color:#e8730c;color:#fff}
@@ -161,7 +178,7 @@ summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:
 .lpanel{display:grid;gap:8px;margin-top:10px}
 .lpanel .lrow{grid-template-columns:58px minmax(0,1fr) auto}
 .lpbtn{margin-top:12px;width:100%}
-@media(min-width:760px){.sheet{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"fin calls" "fin pad";grid-template-rows:auto 1fr}.pad{position:sticky;top:12px;align-self:start}}
+@media(min-width:760px){.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"fin calls" "fin pad";grid-template-rows:auto 1fr}.lanes2{position:sticky;top:8px;align-self:start}.pad{position:sticky;top:12px;align-self:start}}
 @media(min-width:1080px){.score{grid-template-columns:230px minmax(0,1fr)}.rail{flex-direction:column;overflow:visible;-webkit-mask-image:none;mask-image:none}.rail button{width:100%;margin:0!important}}
 @media(max-width:759px){.pad{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.18);z-index:3}.key{min-height:60px}.key .ln{font-size:26px}.evhead h2{font-size:24px}.box{grid-template-columns:52px 8px minmax(0,1fr) auto;min-height:50px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -228,6 +245,8 @@ const setCall=(hd,l)=>{hd.calls=hd.calls||{};return hd.calls[l]=hd.calls[l]||{dq
 const isDq=(hd,r)=>r.l!=null?!!callOf(hd,r.l).dq:!!r.dq;
 const etOf=(hd,r)=>r.l!=null?(callOf(hd,r.l).et||[]):[];
 const etTxt=et=>'Early takeoff: leg '+et.slice().sort().join(', ');
+const isPend=(hd,l)=>{const c=callOf(hd,l);return !c.dq&&!!(c.p||(c.et||[]).length)};
+const pendList=hd=>Array.from({length:S.lanes},(_,l)=>l).filter(l=>teamAt(hd,l)>=0&&isPend(hd,l));
 function dqUnplaced(hd){return Array.from({length:S.lanes},(_,l)=>l).filter(l=>callOf(hd,l).dq&&teamAt(hd,l)>=0&&!hd.res.some(r=>r&&r.l===l))}
 // DQ'd entries take no place; a tie joins the previous placed entry when only DQs sit between them
 function groups(hd){const out=[];let g=-1,prev=-1;hd.res.forEach((r,k)=>{if(!r||isDq(hd,r))return;let adj=prev>=0;for(let j=prev+1;j<k&&adj;j++)if(!(hd.res[j]&&isDq(hd,hd.res[j])))adj=false;if(!(hd.tie[k]&&adj))g++;out.push({k,g});prev=k});
@@ -282,13 +301,13 @@ function viewScore(){
   const scoring=ev.h===ev.sh,per=scoring&&S.type==='dual'?score(i,[0,1]).per:null;
   const rail=EV.map((e,x)=>`<button data-act="ev" data-i="${x}" aria-pressed="${x===i}"><span class="n">${x+1}</span><span>${e[0]}${S.ev[x].heats.length>1?` <small>(${S.ev[x].heats.length} heats)</small>`:''}</span>${hasRes(S.ev[x])?`<span class="ck">✓</span>`:''}</button>`).join('');
   const rows=Array.from({length:n},(_,k)=>{const r=hd.res[k],o=gm[k];let who='<span class="empty">'+(dive?'Tap a team':'Tap a lane')+'</span>',col='',p='';
-    if(r){const e=resolve(r,hd);col=tcol(e.team);who=(r.l!=null?`Lane ${r.l+1}`:'Diver')+`<small>${e.team>=0?esc(tname(e.team)):'Empty lane'}${e.exh?' · Exhibition':''}${etOf(hd,r).length?` · <span class="tf">${etTxt(etOf(hd,r))}</span>`:''}${o&&o.size>1?` · <span class="tf">Tie for ${ord(o.place)}</span>`:''}</small>`;
+    if(r){const e=resolve(r,hd);col=tcol(e.team);who=(r.l!=null?`Lane ${r.l+1}`:'Diver')+`<small>${e.team>=0?esc(tname(e.team)):'Empty lane'}${e.exh?' · Exhibition':''}${r.l!=null&&isPend(hd,r.l)?` · <span class="pc">DQ call${etOf(hd,r).length?': leg '+etOf(hd,r).slice().sort().join(', '):''}</span>`:etOf(hd,r).length?` · <span class="tf">${etTxt(etOf(hd,r))}</span>`:''}${o&&o.size>1?` · <span class="tf">Tie for ${ord(o.place)}</span>`:''}</small>`;
       if(isDq(hd,r)){p='<span class="pts x">DQ</span>';who=`<s>${who}</s>`}
       else if(!scoring)p='<span class="pts m">EXH heat</span>';
       else if(per){const v=per[k];p=typeof v==='number'?`<span class="pts">${fmt(v)}</span>`:v==='exh'?'<span class="pts x">EXH</span>':v==='cap'?'<span class="pts m">Over limit</span>':'<span class="pts m">—</span>'}
       else if(e.exh)p='<span class="pts x">EXH</span>'}
     const lab=r&&isDq(hd,r)?'DQ':o?(o.size>1?'T-'+ord(o.place):ord(o.place)):ord(k+1-hd.res.slice(0,k).filter(x=>x&&isDq(hd,x)).length);
-    return `<div class="prow${r&&isDq(hd,r)?' dqr':''}${k===S.box?' on':''}">${k>0?`<button class="tie" data-act="tie" data-k="${k}" aria-pressed="${!!hd.tie[k]}" aria-label="Tie ${ord(k+1)} box with the box above">Tie</button>`:'<span></span>'}<button class="box" data-act="box" data-k="${k}"><span class="plc">${lab}</span><span class="bar" style="--tc:${col||'var(--line)'}"></span><span class="who">${who}</span>${p}</button>${r&&dive?`<button class="dqb" data-act="dqk" data-k="${k}" aria-pressed="${!!r.dq}" aria-label="Disqualify ${lab}">DQ</button>`:'<span></span>'}</div>`}).join('');
+    return `<div class="prow${r&&isDq(hd,r)?' dqr':''}${r&&r.l!=null&&isPend(hd,r.l)?' pdr':''}${k===S.box?' on':''}">${k>0?`<button class="tie" data-act="tie" data-k="${k}" aria-pressed="${!!hd.tie[k]}" aria-label="Tie ${ord(k+1)} box with the box above">Tie</button>`:'<span></span>'}<button class="box" data-act="box" data-k="${k}"><span class="plc">${lab}</span><span class="bar" style="--tc:${col||'var(--line)'}"></span><span class="who">${who}</span>${p}</button>${r&&dive?`<button class="dqb" data-act="dqk" data-k="${k}" aria-pressed="${!!r.dq}" aria-label="Disqualify ${lab}">DQ</button>`:'<span></span>'}</div>`}).join('');
   const evp=matchups().map(m=>{const t=score(i,m).tot;return `<span>${dot(m[0])} ${esc(tname(m[0]))} ${fmt(t[m[0]])} – ${fmt(t[m[1]])} ${esc(tname(m[1]))} ${dot(m[1])}</span>`}).join('');
   let keys;
   if(dive){keys=Array.from({length:nT()},(_,t)=>[0,1].map(x=>`<button class="key" data-act="pick" data-t="${t}" data-x="${x}" style="--tc:${tcol(t)}"><span class="ln">${x?'EXH':'+'}</span><span class="tn">${esc(tname(t))}</span></button>`).join('')).join('')}
@@ -301,23 +320,32 @@ function viewScore(){
     ${!dive&&ev.heats.length>1?`<div class="acts" style="margin:0 0 0 auto"><button class="btn" data-act="delheat">Delete heat ${ev.h+1}</button></div>`:''}</div>`;
   const changed=!!hd.lanes;
   const lpanel=dive?'':`<button class="btn lpbtn" data-act="lp" aria-expanded="${!!S.lp}">${S.lp?'Hide':'Change'} lanes for this ${ev.heats.length>1?'heat':'event'}${changed?' (changed)':''}</button>${S.lp?`<p class="hint">Giving a lane to a team other than the meet setup marks it Exhibition. Tap Exh to change that.</p><div class="lpanel">${Array.from({length:S.lanes},(_,l)=>{const t=teamAt(hd,l);return `<div class="lrow" style="--tc:${t>=0?tcol(t):'var(--line)'}"><b>Lane ${l+1}</b>${teamSeg('hl',l,t)}<button class="tog" data-act="hx" data-l="${l}" aria-pressed="${!!laneOf(hd,l).x}"${t<0?' disabled':''}>Exh</button></div>`}).join('')}</div>${changed?`<div class="acts"><button class="btn" data-act="hreset">Use meet lanes</button></div>`:''}`:''}`;
+  const selTxt=hd.res[S.box]?`Box ${S.box+1} selected: tap a ${dive?'team':'lane'} to replace it`:`Selecting <b>${ord(S.box+1)}</b> place: tap ${dive?"the diver's team":'the lane'} in order of finish`;
+  const ctl=`<div class="ctl"><button class="tog" data-act="tie" data-k="${S.box}" aria-pressed="${!!hd.tie[S.box]}"${S.box===0?' disabled':''}>Tie with place above</button><button class="btn" data-act="clrbox">Clear box</button><button class="btn" data-act="clrev">Clear ${ev.heats.length>1?'heat':'event'}</button></div>`;
   const T=table(i).filter(x=>x);
   return `<div class="score"><nav class="rail" aria-label="Events">${rail}</nav><section>
     <div class="evhead"><div><h2>Event ${i+1} · ${EV[i][0]}</h2><div class="meta">${kind(i)} · scores ${T.join('-')} · max ${cap(i)} per team</div></div>
     <div class="nav"><button class="btn" data-act="prev"${i===0?' disabled':''} aria-label="Previous event">‹ Prev</button><button class="btn pri" data-act="next"${i===EV.length-1?' disabled':''}>Next ›</button></div></div>
     ${heatbar}
-    <div class="sheet">${dive?'':callsCard(i,hd)}<div class="fin"><div class="card" style="padding:12px">${EV[i][0]==='500 Freestyle'?lapBox(hd):''}${scoring?'':`<div class="note">Heat ${ev.h+1} is an exhibition heat: results are recorded but no points are scored.</div>`}${hrow}${rows}${dive||!dqUnplaced(hd).length?'':`<div class="dqlist"><b>Disqualified</b>${dqUnplaced(hd).map(l=>{const t=teamAt(hd,l),c=callOf(hd,l);return `<div style="--tc:${tcol(t)}">Lane ${l+1} · ${esc(tname(t))}${(c.et||[]).length?' · '+etTxt(c.et):''}</div>`}).join('')}</div>`}<div class="evpts">${evp}</div></div></div>
-    <div class="pad">${noLanes?`<div class="note">No lanes are assigned yet. Set them in Meet setup or with Change lanes below.</div>`:''}<h3>${hd.res[S.box]?`Box ${S.box+1} selected: tap a ${dive?'team':'lane'} to replace it`:`Selecting <b>${ord(S.box+1)}</b> place: tap ${dive?'the diver\'s team':'the lane'} in order of finish`}</h3><div class="keys">${keys}</div>
-      <div class="ctl"><button class="tog" data-act="tie" data-k="${S.box}" aria-pressed="${!!hd.tie[S.box]}"${S.box===0?' disabled':''}>Tie with place above</button><button class="btn" data-act="clrbox">Clear box</button><button class="btn" data-act="clrev">Clear ${ev.heats.length>1?'heat':'event'}</button></div>
-      ${lpanel}
-    </div></div></section></div>`;
+    <div class="sheet"><div class="fin"><div class="card" style="padding:12px">${EV[i][0]==='500 Freestyle'?lapBox(hd):''}${scoring?'':`<div class="note">Heat ${ev.h+1} is an exhibition heat: results are recorded but no points are scored.</div>`}${hrow}${rows}${dive||!dqUnplaced(hd).length?'':`<div class="dqlist"><b>Disqualified</b>${dqUnplaced(hd).map(l=>{const t=teamAt(hd,l),c=callOf(hd,l);return `<div style="--tc:${tcol(t)}">Lane ${l+1} · ${esc(tname(t))}${(c.et||[]).length?' · '+etTxt(c.et):''}</div>`}).join('')}</div>`}${pendList(hd).length?`<div class="pnote">${pendList(hd).length} DQ call${pendList(hd).length>1?'s':''} to confirm: ${pendList(hd).map(l=>'Lane '+(l+1)).join(', ')}. Confirm or dismiss in the lane list after the race.</div>`:''}<div class="evpts">${evp}</div>${ctl}</div></div>
+    ${dive?`<div class="pad"><h3>${selTxt}</h3><div class="keys">${keys}</div></div>`:lanesCard(i,hd,lpanel,selTxt,noLanes)}
+    </div></section></div>`;
 }
 
-function callsCard(i,hd){const rel=isRelay(i),ls=Array.from({length:S.lanes},(_,l)=>l).filter(l=>teamAt(hd,l)>=0);
-  return `<div class="card calls"><h3>Lane calls</h3><p class="hint" style="margin:0 0 8px">Mark DQs${rel?' and early takeoffs':''} any time during the heat. DQ'd lanes are skipped in the finish order.</p>${rel?'<div class="chead"><span>Lane</span><span style="width:154px">Early takeoff · leg</span><span>DQ</span></div>':''}
-  ${ls.length?ls.map(l=>{const t=teamAt(hd,l),c=callOf(hd,l),et=c.et||[];return `<div class="crow${c.dq?' isdq':''}${rel?'':' norel'}" style="--tc:${tcol(t)}"><span class="cl"><b>${l+1}</b>${esc(tname(t))}${laneOf(hd,l).x?' <small>EXH</small>':''}</span>
-    ${rel?`<div class="cet">${[2,3,4].map(g=>`<button data-act="let" data-l="${l}" data-g="${g}" aria-pressed="${et.includes(g)}" aria-label="Lane ${l+1} early takeoff leg ${g}">${g}</button>`).join('')}</div>`:''}
-    <button class="dqb" data-act="ldq" data-l="${l}" aria-pressed="${!!c.dq}" aria-label="Disqualify lane ${l+1}">DQ</button></div>`}).join(''):'<p class="hint">No lanes assigned.</p>'}</div>`}
+function lanesCard(i,hd,lpanel,selTxt,noLanes){const rel=isRelay(i),gm={};groups(hd).forEach(o=>gm[o.k]=o);
+  const rows=Array.from({length:S.lanes},(_,l)=>{const t=teamAt(hd,l),c=callOf(hd,l),et=c.et||[],k=hd.res.findIndex(r=>r&&r.l===l),pend=isPend(hd,l);
+    if(t<0)return `<div class="lr empty${rel?'':' norel'}"><span class="lp off"><b>${l+1}</b><span>Empty</span></span></div>`;
+    const o=gm[k],tag=k<0?'':c.dq?'DQ':o?(o.size>1?'T-'+ord(o.place):ord(o.place)):'';
+    const dqc=c.dq?`<button class="dqb on" data-act="lundo" data-l="${l}" aria-label="Lane ${l+1} is DQ. Tap to undo">DQ ✓</button>`
+      :pend?`<span class="cf"><button class="cfm" data-act="lconf" data-l="${l}" aria-label="Confirm DQ for lane ${l+1}">Confirm</button><button class="dsm" data-act="ldis" data-l="${l}" aria-label="Dismiss DQ call for lane ${l+1}">✕</button></span>`
+      :`<button class="dqb" data-act="ldq" data-l="${l}" aria-label="DQ call for lane ${l+1}">DQ</button>`;
+    return `<div class="lr${c.dq?' isdq':pend?' ispend':''}${rel?'':' norel'}" style="--tc:${tcol(t)}">
+      <button class="lp${k>=0?' used':''}" data-act="pick" data-l="${l}" aria-label="Lane ${l+1} ${esc(tname(t))}: place in finish order"><b>${l+1}</b><span class="st"><span class="tn">${esc(tname(t))}</span><span class="sub">${tag?`<span class="pl">${tag}</span>`:''}${laneOf(hd,l).x?'<small>EXH</small>':''}${pend?'<small class="pq">DQ call</small>':''}</span></span></button>
+      ${rel?`<div class="cet">${[2,3,4].map(g=>`<button data-act="let" data-l="${l}" data-g="${g}" aria-pressed="${et.includes(g)}" aria-label="Lane ${l+1} early takeoff leg ${g}">${g}</button>`).join('')}</div>`:''}
+      <div class="dqcol">${dqc}</div></div>`}).join('');
+  return `<div class="card lanes2">${noLanes?`<div class="note">No lanes are assigned yet. Set them in Meet setup or with Change lanes below.</div>`:''}<h3>${selTxt}</h3>
+    <div class="lhd${rel?'':' norel'}"><span>Lane · tap for finish order</span>${rel?'<span>Early takeoff · leg</span>':''}<span>DQ call</span></div>${rows}
+    <p class="hint" style="margin:8px 0 0">A DQ call still scores until you confirm it. Tap Confirm once the call is agreed, or ✕ to dismiss it.</p>${lpanel}</div>`}
 function lapBox(hd){const c=hd.laps||0,L=20;return `<div class="laps"><div class="lh"><b>Lap count · lead swimmer${S.ev[S.cur].heats.length>1?' · heat '+(S.ev[S.cur].h+1):''}</b><span>${c} of ${L} lengths · ${c<L?(L-c)+' to go':'done'}</span></div>
   <div class="lgrid">${Array.from({length:L/2},(_,x)=>{const n=(x+1)*2;return `<button data-act="lap" data-n="${n}" aria-pressed="${n<=c}" class="${n===c+2?'next':''}" aria-label="${n} lengths completed">${n}</button>`}).join('')}</div>
   <p class="hint" style="margin:6px 0 0">Tap each even length as the lead swimmer completes it at the starting end. Tap the last one again to undo it.</p></div>`}
@@ -340,7 +368,7 @@ function addScript(src){return new Promise((ok,no)=>{const s=document.createElem
 function libs(){if(!libP)libP=addScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(()=>addScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')).catch(e=>{libP=null;throw e});return libP}
 function heatRows(i,hd,scoringHeat){const per=scoringHeat&&S.type==='dual'?score(i,[0,1]).per:null,gm={};groups(hd).forEach(o=>gm[o.k]=o);const out=[];
   hd.res.forEach((r,k)=>{if(!r)return;const e=resolve(r,hd),o=gm[k];let note=[],pts='';
-    const dq=isDq(hd,r),et=etOf(hd,r);if(dq)note.push('DQ');if(et.length)note.push(etTxt(et));if(e.exh)note.push('Exhibition');if(!scoringHeat)note.push('Exhibition heat');
+    const dq=isDq(hd,r),et=etOf(hd,r);if(dq)note.push('DQ');else if(r.l!=null&&isPend(hd,r.l))note.push('DQ call not confirmed');if(et.length)note.push(etTxt(et));if(e.exh)note.push('Exhibition');if(!scoringHeat)note.push('Exhibition heat');
     if(per&&!dq){const v=per[k];if(typeof v==='number')pts=fmt(v);else if(v==='cap')note.push('Over limit')}
     if(o&&o.size>1)note.push('Tie for '+ord(o.place));
     out.push([dq?'DQ':o?(o.size>1?'T-'+ord(o.place):ord(o.place)):'',r.l!=null?String(r.l+1):'',e.team>=0?tname(e.team):'Empty lane',[...new Set(note)].join(', '),pts])});
@@ -438,8 +466,11 @@ function act(a,b){const d=b.dataset,ev=cev(),hd=ch();
   case'dq':{const r=hd.res[S.box];if(r){r.dq=!r.dq;if(r.dq)hd.tie[S.box]=false}break}
   case'dqk':{const k=+d.k,r=hd.res[k];if(r){r.dq=!r.dq;r.dqAuto=false;if(r.dq)hd.tie[k]=false}break}
   case'et':{const r=hd.res[+d.k],g=+d.g;if(r){r.et=r.et||[];const x=r.et.indexOf(g);if(x>=0)r.et.splice(x,1);else{r.et.push(g);if(!r.dq){r.dq=true;r.dqAuto=true;hd.tie[+d.k]=false}}if(!r.et.length&&r.dqAuto){r.dq=false;r.dqAuto=false}}break}
-  case'ldq':{const l=+d.l,c=setCall(hd,l);c.dq=!c.dq;c.auto=false;const k=hd.res.findIndex(r=>r&&r.l===l);if(c.dq&&k>=0)hd.tie[k]=false;break}
-  case'let':{const l=+d.l,g=+d.g,c=setCall(hd,l);c.et=c.et||[];const x=c.et.indexOf(g);if(x>=0)c.et.splice(x,1);else{c.et.push(g);if(!c.dq){c.dq=true;c.auto=true}}if(!c.et.length&&c.auto){c.dq=false;c.auto=false}const k=hd.res.findIndex(r=>r&&r.l===l);if(c.dq&&k>=0)hd.tie[k]=false;break}
+  case'ldq':{const c=setCall(hd,+d.l);c.p=true;c.pm=true;break}
+  case'let':{const l=+d.l,g=+d.g,c=setCall(hd,l);c.et=c.et||[];const x=c.et.indexOf(g);if(x>=0)c.et.splice(x,1);else c.et.push(g);if(!c.dq)c.p=c.et.length>0||!!c.pm;break}
+  case'lconf':{const l=+d.l,c=setCall(hd,l);c.dq=true;c.p=false;const k=hd.res.findIndex(r=>r&&r.l===l);if(k>=0){hd.tie[k]=false;if(hd.tie[k+1])hd.tie[k+1]=false}break}
+  case'ldis':{const c=setCall(hd,+d.l);c.p=false;c.pm=false;c.et=[];break}
+  case'lundo':{const c=setCall(hd,+d.l);c.dq=false;c.p=true;c.pm=true;break}
   case'lap':{const n=+d.n;hd.laps=hd.laps===n?n-2:n;break}
   case'clrbox':hd.res[S.box]=null;hd.tie[S.box]=false;break;
   case'lp':S.lp=!S.lp;break;
