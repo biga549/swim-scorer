@@ -110,6 +110,23 @@ tfoot td{font-weight:700;font-size:20px;border-bottom:0;font-family:"Barlow Cond
 .pnote{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#e8730c 15%,transparent);font-weight:600;font-size:14px}
 .sheet>.lanes2{grid-area:calls}
 @media(max-width:420px){.lhd,.lr{grid-template-columns:minmax(0,1fr) 104px 90px}.lhd.norel,.lr.norel{grid-template-columns:minmax(0,1fr) 90px}.lp{grid-template-columns:26px minmax(0,1fr);padding:0 6px}.lp b{font-size:24px}.lp .tn{font-size:14px}.cfm{font-size:12px}.dsm{width:30px}.lanes2{padding:10px}}
+.stw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:var(--aqua)}
+.stw.run{background:color-mix(in srgb,#1b998b 16%,var(--card))}
+.swl{display:flex;flex-direction:column;min-width:0}.swl small{font-size:13px;font-weight:600;color:var(--mute)}
+.swd{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:clamp(34px,9vw,44px)}
+.swa{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.swa .btn{flex:1 1 auto;min-height:44px}
+.swb{min-height:60px;min-width:110px;border:0;border-radius:14px;background:#1b998b;color:#fff;font-size:20px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.swb.stop{background:var(--rope)}.swb:active{transform:scale(.97)}
+.vtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.vtop h3{margin-bottom:8px}
+.vbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--pool);border-radius:22px;background:var(--card);color:var(--pool);font-weight:700}
+.vbtn.on{background:var(--pool);color:#fff}
+.voice{background:var(--aqua);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.vl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.voice input{width:100%;min-height:50px;border:2px solid var(--pool);border-radius:10px;padding:0 12px;font-size:20px;background:var(--card)}
+.vprev{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:44px;align-items:center}
+.vc{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:3px 6px;border-radius:9px;background:var(--card);border-top:4px solid var(--tc)}
+.vc small{font-size:11px;font-weight:700;color:var(--mute)}.vc b{font-family:"Barlow Condensed";font-size:24px;line-height:1}
+.vbad{width:100%;color:var(--rope);font-weight:600;font-size:13px}
 .etrow{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 4px;font-size:14px;font-weight:600;color:var(--mute)}
 .etrow button{min-height:38px;min-width:64px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;font-size:14px}
 .etrow button[aria-pressed=true]{background:#e8730c;border-color:#e8730c;color:#fff}
@@ -327,11 +344,33 @@ function viewScore(){
     <div class="evhead"><div><h2>Event ${i+1} · ${EV[i][0]}</h2><div class="meta">${kind(i)} · scores ${T.join('-')} · max ${cap(i)} per team</div></div>
     <div class="nav"><button class="btn" data-act="prev"${i===0?' disabled':''} aria-label="Previous event">‹ Prev</button><button class="btn pri" data-act="next"${i===EV.length-1?' disabled':''}>Next ›</button></div></div>
     ${heatbar}
-    <div class="sheet"><div class="fin"><div class="card" style="padding:12px">${EV[i][0]==='500 Freestyle'?lapBox(hd):''}${scoring?'':`<div class="note">Heat ${ev.h+1} is an exhibition heat: results are recorded but no points are scored.</div>`}${hrow}${rows}${dive||!dqUnplaced(hd).length?'':`<div class="dqlist"><b>Disqualified</b>${dqUnplaced(hd).map(l=>{const t=teamAt(hd,l),c=callOf(hd,l);return `<div style="--tc:${tcol(t)}">Lane ${l+1} · ${esc(tname(t))}${(c.et||[]).length?' · '+etTxt(c.et):''}</div>`}).join('')}</div>`}${pendList(hd).length?`<div class="pnote">${pendList(hd).length} DQ call${pendList(hd).length>1?'s':''} to confirm: ${pendList(hd).map(l=>'Lane '+(l+1)).join(', ')}. Confirm or dismiss in the lane list after the race.</div>`:''}<div class="evpts">${evp}</div>${ctl}</div></div>
+    <div class="sheet"><div class="fin"><div class="card" style="padding:12px">${EV[i][0]==='500 Freestyle'?lapBox(hd):''}${dive?'':swBox(hd)}${scoring?'':`<div class="note">Heat ${ev.h+1} is an exhibition heat: results are recorded but no points are scored.</div>`}${hrow}${rows}${dive||!dqUnplaced(hd).length?'':`<div class="dqlist"><b>Disqualified</b>${dqUnplaced(hd).map(l=>{const t=teamAt(hd,l),c=callOf(hd,l);return `<div style="--tc:${tcol(t)}">Lane ${l+1} · ${esc(tname(t))}${(c.et||[]).length?' · '+etTxt(c.et):''}</div>`}).join('')}</div>`}${pendList(hd).length?`<div class="pnote">${pendList(hd).length} DQ call${pendList(hd).length>1?'s':''} to confirm: ${pendList(hd).map(l=>'Lane '+(l+1)).join(', ')}. Confirm or dismiss in the lane list after the race.</div>`:''}<div class="evpts">${evp}</div>${ctl}</div></div>
     ${dive?`<div class="pad"><h3>${selTxt}</h3><div class="keys">${keys}</div></div>`:lanesCard(i,hd,lpanel,selTxt,noLanes)}
     </div></section></div>`;
 }
 
+const NUMW={one:1,won:1,two:2,to:2,too:2,tu:2,three:3,tree:3,free:3,four:4,for:4,fore:4,five:5,fife:5,six:6,sex:6,sicks:6,seven:7,eight:8,ate:8,nine:9,ten:10,tin:10};
+// "tie 2 6" = lanes 2 and 6 tied; "2 tied with 6" = same; "scratch that"/"undo" removes the last lane
+function parseSpoken(txt,hd){const out=[],bad=[];let ts=0;
+  const push=n=>{const l=n-1;if(!(n>=1&&n<=S.lanes)||teamAt(hd,l)<0){bad.push(n);ts=0;return}if(out.some(o=>o.l===l)){ts=0;return}
+    out.push({l,tie:ts===2&&out.length>0});ts=ts===1?2:0};
+  const toks=String(txt||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
+  for(let i=0;i<toks.length;i++){const w=toks[i];
+    if(/^\d+$/.test(w)){if(+w>=1&&+w<=S.lanes)push(+w);else for(let c=0;c<w.length;c++){if(S.lanes>=10&&w[c]==='1'&&w[c+1]==='0'){push(10);c++}else push(+w[c])}}
+    else if(w in NUMW)push(NUMW[w]);
+    else if(/^(tie|tied|tide|ties|tight|tai)$/.test(w)){if(toks[i+1]==='with'){ts=2;i++}else ts=1}
+    else if(/^(scratch|undo|delete|oops)$/.test(w)){out.pop();ts=0;if(toks[i+1]==='that')i++}}
+  return{out,bad}}
+function voicePrev(hd){const{out,bad}=parseSpoken(S.vtxt,hd);if(!out.length&&!bad.length)return '<span class="empty">Your finish order will show here.</span>';
+  let place=0;const chips=out.map((o,x)=>{if(!o.tie)place=x+1;const tied=o.tie||(out[x+1]&&out[x+1].tie),t=teamAt(hd,o.l);
+    return `<span class="vc" style="--tc:${tcol(t)}"><small>${tied?'T-':''}${ord(place)}</small><b>${o.l+1}</b></span>`}).join('');
+  return chips+(bad.length?`<div class="vbad">Ignored: ${[...new Set(bad)].map(n=>n>S.lanes||n<1?`${n} (not a lane)`:`lane ${n} (empty)`).join(', ')}</div>`:'')}
+function voicePanel(hd){if(!S.vo)return '';const has=hd.res.some(Boolean),n=parseSpoken(S.vtxt,hd).out.length;
+  return `<div class="voice"><label class="vl" for="vin">Tap the microphone on the keyboard, then say the lanes in order of finish.</label>
+    <input id="vin" data-voice type="text" value="${esc(S.vtxt||'')}" placeholder="e.g. 4, 2, 6, 1, 3, 5" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    <div class="vprev" id="vprev">${voicePrev(hd)}</div>
+    <p class="hint" style="margin:4px 0 8px">Say <b>tie</b> before two lanes that tied ("tie 2 6"). Say <b>scratch that</b> to remove the last lane.</p>
+    <div class="acts" style="margin:0"><button class="btn pri" data-act="vuse" id="vuse"${n?'':' disabled'}>${has?'Replace finish order':'Use this order'}</button><button class="btn" data-act="vclr">Clear</button><button class="btn" data-act="vo">Close</button></div></div>`}
 function lanesCard(i,hd,lpanel,selTxt,noLanes){const rel=isRelay(i),gm={};groups(hd).forEach(o=>gm[o.k]=o);
   const rows=Array.from({length:S.lanes},(_,l)=>{const t=teamAt(hd,l),c=callOf(hd,l),et=c.et||[],k=hd.res.findIndex(r=>r&&r.l===l),pend=isPend(hd,l);
     if(t<0)return `<div class="lr empty${rel?'':' norel'}"><span class="lp off"><b>${l+1}</b><span>Empty</span></span></div>`;
@@ -343,9 +382,17 @@ function lanesCard(i,hd,lpanel,selTxt,noLanes){const rel=isRelay(i),gm={};groups
       <button class="lp${k>=0?' used':''}" data-act="pick" data-l="${l}" aria-label="Lane ${l+1} ${esc(tname(t))}: place in finish order"><b>${l+1}</b><span class="st"><span class="tn">${esc(tname(t))}</span><span class="sub">${tag?`<span class="pl">${tag}</span>`:''}${laneOf(hd,l).x?'<small>EXH</small>':''}${pend?'<small class="pq">DQ call</small>':''}</span></span></button>
       ${rel?`<div class="cet">${[2,3,4].map(g=>`<button data-act="let" data-l="${l}" data-g="${g}" aria-pressed="${et.includes(g)}" aria-label="Lane ${l+1} early takeoff leg ${g}">${g}</button>`).join('')}</div>`:''}
       <div class="dqcol">${dqc}</div></div>`}).join('');
-  return `<div class="card lanes2">${noLanes?`<div class="note">No lanes are assigned yet. Set them in Meet setup or with Change lanes below.</div>`:''}<h3>${selTxt}</h3>
+  return `<div class="card lanes2">${noLanes?`<div class="note">No lanes are assigned yet. Set them in Meet setup or with Change lanes below.</div>`:''}<div class="vtop"><h3>${selTxt}</h3><button class="vbtn${S.vo?' on':''}" data-act="vo" aria-expanded="${!!S.vo}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-2.07A7 7 0 0 0 19 12h-2z"/></svg>Speak order</button></div>${voicePanel(hd)}
     <div class="lhd${rel?'':' norel'}"><span>Lane · tap for finish order</span>${rel?'<span>Early takeoff · leg</span>':''}<span>DQ call</span></div>${rows}
     <p class="hint" style="margin:8px 0 0">A DQ call still scores until you confirm it. Tap Confirm once the call is agreed, or ✕ to dismiss it.</p>${lpanel}</div>`}
+const swEl=hd=>{const w=hd.sw||{};return (w.acc||0)+(w.t0?Date.now()-w.t0:0)};
+function msDigits(ms){const cs=Math.floor(ms/10),m=Math.floor(cs/6000),s=Math.floor(cs%6000/100),c=cs%100,p=n=>String(n).padStart(2,'0');return (m?m+p(s):String(s))+p(c)}
+const fmtMs=ms=>fmtT(msDigits(ms))||'0.00';
+function swBox(hd){const w=hd.sw||{},run=!!w.t0,ms=swEl(hd),stopped=!run&&ms>0,dg=msDigits(ms);
+  return `<div class="stw${run?' run':''}"><div class="swl"><small>Stopwatch</small><span id="swd" class="swd">${fmtMs(ms)}</span></div>
+  <button class="swb${run?' stop':''}" data-act="sws" aria-label="${run?'Stop':'Start'} stopwatch">${run?'Stop':stopped?'Resume':'Start'}</button>
+  <div class="swa"><button class="btn" data-act="swr"${run||!ms?' disabled':''}>Reset</button>
+  ${stopped&&hd.time!==dg?`<button class="btn" data-act="swu">Use as winning time</button>`:''}</div></div>`}
 function lapBox(hd){const c=hd.laps||0,L=20;return `<div class="laps"><div class="lh"><b>Lap count · lead swimmer${S.ev[S.cur].heats.length>1?' · heat '+(S.ev[S.cur].h+1):''}</b><span>${c} of ${L} lengths · ${c<L?(L-c)+' to go':'done'}</span></div>
   <div class="lgrid">${Array.from({length:L/2},(_,x)=>{const n=(x+1)*2;return `<button data-act="lap" data-n="${n}" aria-pressed="${n<=c}" class="${n===c+2?'next':''}" aria-label="${n} lengths completed">${n}</button>`}).join('')}</div>
   <p class="hint" style="margin:6px 0 0">Tap each even length as the lead swimmer completes it at the starting end. Tap the last one again to undo it.</p></div>`}
@@ -419,7 +466,7 @@ function centerRail(old){const r=$('.rail');if(!r||!r.querySelector)return;const
   else if(r.scrollHeight>r.clientHeight+2)r.scrollTop=Math.max(0,a.offsetTop-(r.clientHeight-a.offsetHeight)/2)}
 function render(){const rl=$('.rail'),old=rl&&rl.querySelector?rl.scrollLeft:null;renderHead();$('#app').innerHTML=S.view==='meets'?viewMeets():S.view==='setup'?viewSetup():S.view==='score'?viewScore():viewSum();if(S.view==='sum')libs().catch(()=>{});if(S.view==='score')centerRail(old)}
 function firstEmpty(){const hd=ch(),n=nBoxes(S.cur,hd);for(let k=0;k<n;k++)if(!hd.res[k])return k;return 0}
-function openEv(i){if(i<0||i>=EV.length)return;S.cur=i;S.box=0;S.box=firstEmpty();S.view='score';S.lp=false;scrollTo({top:0})}
+function openEv(i){if(i<0||i>=EV.length)return;S.cur=i;S.box=0;S.box=firstEmpty();S.view='score';S.lp=false;S.vo=false;S.vtxt='';scrollTo({top:0})}
 function ask(text,yes,fn){$('#mtext').textContent=text;$('#myes').textContent=yes;$('#myes').className='btn '+(yes==='Share / Save'?'pri':'danger');pending=fn;$('#modal').hidden=false}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),1600)}
 function cleanLanes(){S.ev.forEach((ev,i)=>{if(isDive(i))return;ev.heats.forEach(hd=>{hd.res=hd.res.map(r=>r&&r.l<S.lanes?r:null).slice(0,S.lanes);hd.tie=hd.tie.slice(0,S.lanes)})});if(S.box>=S.lanes)S.box=0}
@@ -471,6 +518,12 @@ function act(a,b){const d=b.dataset,ev=cev(),hd=ch();
   case'lconf':{const l=+d.l,c=setCall(hd,l);c.dq=true;c.p=false;const k=hd.res.findIndex(r=>r&&r.l===l);if(k>=0){hd.tie[k]=false;if(hd.tie[k+1])hd.tie[k+1]=false}break}
   case'ldis':{const c=setCall(hd,+d.l);c.p=false;c.pm=false;c.et=[];break}
   case'lundo':{const c=setCall(hd,+d.l);c.dq=false;c.p=true;c.pm=true;break}
+  case'sws':{const w=hd.sw=hd.sw||{acc:0,t0:null},now=Date.now();if(w.t0){w.acc+=now-w.t0;w.t0=null;if(!hd.time)hd.time=msDigits(w.acc)}else w.t0=now;break}
+  case'swr':hd.sw={acc:0,t0:null};break;
+  case'swu':hd.time=msDigits(swEl(hd));break;
+  case'vo':S.vo=!S.vo;break;
+  case'vclr':S.vtxt='';break;
+  case'vuse':{const{out}=parseSpoken(S.vtxt,hd);if(!out.length)return;hd.res=out.map(o=>({l:o.l}));hd.tie=out.map(o=>!!o.tie);S.vo=false;S.vtxt='';S.box=out.length<nBoxes(S.cur,hd)?out.length:0;toast('Finish order filled in. Check it, then confirm any DQ calls.');break}
   case'lap':{const n=+d.n;hd.laps=hd.laps===n?n-2:n;break}
   case'clrbox':hd.res[S.box]=null;hd.tie[S.box]=false;break;
   case'lp':S.lp=!S.lp;break;
@@ -482,14 +535,18 @@ function act(a,b){const d=b.dataset,ev=cev(),hd=ch();
   case'myes':$('#modal').hidden=true;if(pending)pending();pending=null;break;
   case'mno':$('#modal').hidden=true;pending=null;return;
   }
-  save();render()}
+  save();render();if(a==='vo'||a==='vclr'){const v=document.getElementById('vin');if(v)v.focus()}}
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act,b)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-act=sws]');if(b&&!b.disabled){e.preventDefault();act('sws',b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&b.dataset.act!=='sws')act(b.dataset.act,b)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-act=sws]')){e.preventDefault();act('sws',e.target)}});
+(function tick(){try{const d=document.getElementById('swd');if(d&&S.view==='score'){const hd=ch();if(hd.sw&&hd.sw.t0)d.textContent=fmtMs(swEl(hd))}}catch(e){}requestAnimationFrame(tick)})();
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.team!=null){S.teams[+t.dataset.team].n=t.value.trim()||('Team '+(+t.dataset.team+1));save();render()}
   else if(t.dataset.restore!=null&&t.files[0])restoreFile(t.files[0])});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.team!=null){S.teams[+t.dataset.team].n=t.value;save();renderHead()}
+  else if(t.dataset.voice!=null){S.vtxt=t.value;const p=document.getElementById('vprev'),u=document.getElementById('vuse');if(p)p.innerHTML=voicePrev(ch());if(u)u.disabled=!parseSpoken(S.vtxt,ch()).out.length}
   else if(t.dataset.meet){S.meet[t.dataset.meet]=t.value;save()}
   else if(t.dataset.time!=null){const hd=ch(),dv=isDive(S.cur);hd.time=t.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,dv?5:6);t.value=fmtT(hd.time,dv);save();renderHead()}});
 render();
