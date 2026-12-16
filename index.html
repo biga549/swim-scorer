@@ -127,6 +127,32 @@ tfoot td{font-weight:700;font-size:20px;border-bottom:0;font-family:"Barlow Cond
 .vc{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:3px 6px;border-radius:9px;background:var(--card);border-top:4px solid var(--tc)}
 .vc small{font-size:11px;font-weight:700;color:var(--mute)}.vc b{font-family:"Barlow Condensed";font-size:24px;line-height:1}
 .vbad{width:100%;color:var(--rope);font-weight:600;font-size:13px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.rgrid label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:4px}
+.rgrid input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg)}
+.evhd,.evr{display:grid;grid-template-columns:26px minmax(0,1fr) 112px 62px 58px 122px;gap:6px;align-items:center}.evhd{font-size:12px;font-weight:600;color:var(--mute);padding-bottom:4px}
+.evr{padding:5px 0;border-top:1px solid var(--line)}.evr input,.evr select{min-height:42px;border:1px solid var(--line);border-radius:9px;padding:0 8px;font-size:16px;background:var(--bg);width:100%}
+.evr .n{font-family:"Barlow Condensed";font-size:20px;font-weight:700;color:var(--mute)}.evb{display:flex;gap:4px}.evb button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-weight:700}
+.tplr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.tplr small{display:block;color:var(--mute)}
+.dqre{display:block;margin-bottom:10px}.dqre b{display:block;margin-bottom:4px}
+.dqre textarea,.card textarea[data-hs]{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.4 Barlow,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.hsr{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.hsm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}.hsm span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hse{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}.hse select{width:100%;margin:6px 0}
+.hsh{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px}.hsh small{font-weight:700;color:var(--mute);min-width:48px}
+.hsc{border-left:4px solid var(--tc);background:var(--bg);border-radius:6px;padding:2px 6px;font-size:13px}.hsc b{margin-right:4px}.hsc i{color:var(--rope);font-style:normal;font-weight:700;font-size:11px}
+.lp .tm{color:var(--mute);font-weight:600;font-size:11px}
+.rsn{grid-column:1/-1;justify-self:start;margin:2px 0 2px 8px;min-height:34px;border:0;background:transparent;color:#c25e05;font-weight:700;font-size:14px;text-align:left;padding:0 6px}
+.lr.isdq .rsn{color:var(--rope)}
+.pk{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:8;display:flex;align-items:flex-end;justify-content:center}
+.pkb{background:var(--card);width:min(660px,100%);max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.pkh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.pkh b{font-size:18px;border-left:6px solid var(--tc);padding-left:8px}
+#rin{width:100%;min-height:48px;border:2px solid var(--pool);border-radius:10px;padding:0 12px;font-size:18px;background:var(--bg)}
+.rsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;min-height:10px}
+.rb{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 12px;text-align:left;font-weight:600;font-size:15px}
+.rb small{color:var(--mute);font-weight:500;margin-left:4px}.rb.best{border:2px solid var(--pool)}.rb.on{background:#e8730c;color:#fff;border-color:#e8730c}
+.where{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px;font-weight:600}
+.rg{margin-top:12px}.rg>b{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}.rbtns{display:flex;flex-wrap:wrap;gap:6px}
+@media(min-width:760px){.pk{align-items:center}.pkb{border-radius:18px}}
+@media(max-width:600px){.evhd{display:none}.evr{grid-template-columns:26px repeat(3,minmax(0,1fr))}.evr input[data-evn]{grid-column:2/-1}.evr select[data-evt]{grid-column:2}.evb{grid-column:2/-1}}
 .etrow{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 4px;font-size:14px;font-weight:600;color:var(--mute)}
 .etrow button{min-height:38px;min-width:64px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;font-size:14px}
 .etrow button[aria-pressed=true]{background:#e8730c;border-color:#e8730c;color:#fff}
@@ -207,7 +233,20 @@ summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:
 <div id="toast" role="status"></div>
 <script>
 {
-const EV=[['200 Medley Relay','r'],['200 Freestyle',''],['200 Individual Medley',''],['50 Freestyle',''],['1m Diving','d'],['100 Butterfly',''],['100 Freestyle',''],['500 Freestyle',''],['200 Freestyle Relay','r'],['100 Backstroke',''],['100 Breaststroke',''],['400 Freestyle Relay','r']];
+const DEF_EV=[['200 Medley Relay','r',0,1],['200 Freestyle','',0,1],['200 Individual Medley','',0,1],['50 Freestyle','',0,1],['1m Diving','d',0,1],['100 Butterfly','',0,1],['100 Freestyle','',0,1],['500 Freestyle','',20,1],['200 Freestyle Relay','r',0,1],['100 Backstroke','',0,1],['100 Breaststroke','',0,1],['400 Freestyle Relay','r',0,1]];
+let EV=DEF_EV;
+const clone=o=>JSON.parse(JSON.stringify(o));
+// starting list only: officials edit it to match their rulebook
+const DEF_DQR={'Start':['False start','Delay of start / did not obey the starter'],
+ 'Freestyle':['Walked on or pushed off the bottom','Pulled on the lane line','Did not touch the wall on a turn','Submerged more than 15 meters'],
+ 'Backstroke':['Not on back off the wall','Turned past vertical toward the breast (not part of a turn)','Non-continuous turning action','Did not touch the wall on a turn','Not on back at the finish','Submerged more than 15 meters'],
+ 'Breaststroke':['Alternating (flutter) kick','Scissors kick','Downward butterfly kick (other than the one allowed)','Hands brought back beyond the hip line','Head did not break the surface each cycle','Two arm pulls underwater after start or turn','Non-simultaneous arm movement','One-hand touch','Non-simultaneous touch','Not on breast off the wall'],
+ 'Butterfly':['Alternating (flutter) kick','Breaststroke kick','Non-simultaneous arm movement','Arms not brought forward over the water','One-hand touch','Non-simultaneous touch','Not on breast off the wall','Submerged more than 15 meters'],
+ 'Individual Medley':['Strokes out of order','Stroke not finished legally before changing strokes'],
+ 'Relay':['Swimmers out of order','Swimmer entered the water before the race finished'],
+ 'General':['Interfered with another swimmer','Left the lane / changed lanes','Did not finish the race','Unsporting conduct']};
+function syncEV(){EV=(S&&S.events&&S.events.length)?S.events:DEF_EV}
+const evLen=i=>+(EV[i]||[])[2]||0;
 const COLORS=['#1f6fd1','#d7263d','#f2a900','#1b998b','#7b2cbf','#5a5a5a'];
 const KEY='swimscorer.v2';
 const $=s=>document.querySelector(s);
@@ -215,28 +254,34 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ord=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 const fmt=x=>String(Math.round((x||0)*100)/100);
 const blankHeat=()=>({res:[],tie:[],lanes:null,time:''});
-const blankEv=()=>EV.map(()=>({heats:[blankHeat()],h:0,sh:0}));
+const blankEvFor=evs=>evs.map(e=>({heats:Array.from({length:Math.max(1,+e[3]||1)},()=>blankHeat()),h:0,sh:0}));
+const blankEv=()=>blankEvFor(EV);
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const fresh=()=>({id:newId(),type:'dual',dn:3,lanes:6,scoring:6,teams:[{n:'Home',c:0},{n:'Visitor',c:1},{n:'Team C',c:2},{n:'Team D',c:3}],lt:Array(10).fill(-1),lx:Array(10).fill(false),pairs:{},ev:blankEv(),cur:0,box:0,view:'setup',lp:false,meet:{name:'',date:new Date().toISOString().slice(0,10)}});
+const fresh=tpl=>{const m={id:newId(),type:'dual',dn:3,lanes:6,scoring:6,rules:null,events:clone(DEF_EV),dqr:clone(DEF_DQR),teams:[{n:'Home',c:0},{n:'Visitor',c:1},{n:'Team C',c:2},{n:'Team D',c:3}],lt:Array(10).fill(-1),lx:Array(10).fill(false),pairs:{},ev:null,cur:0,box:0,view:'setup',lp:false,meet:{name:'',date:new Date().toISOString().slice(0,10)}};if(tpl)applyTpl(tpl,m);else m.ev=blankEvFor(m.events);return m};
 const LIBKEY='swimscorer.lib';
-const okMeet=d=>d&&d.ev&&d.ev.length===EV.length&&d.teams;
+const okMeet=d=>!!(d&&d.ev&&d.teams&&d.ev.length===((d.events&&d.events.length)?d.events:DEF_EV).length);
 function loadOld(){
   try{const d=JSON.parse(localStorage.getItem(KEY));if(okMeet(d))return d}catch(e){}
   try{const d=JSON.parse(localStorage.getItem('swimscorer.v1'));if(okMeet(d)){
     d.ev=d.ev.map(e=>({heats:[{res:e.res||[],tie:e.tie||[],lanes:e.exh?e.exh.map((x,l)=>({t:d.lt[l],x:!!x})):null,time:''}],h:0,sh:0}));d.lp=false;return d}}catch(e){}
   return null}
-function fixMeet(d){(d.ev||[]).forEach((ev,i)=>{if(EV[i][1]==='d')return;(ev.heats||[]).forEach(hd=>(hd.res||[]).forEach(r=>{if(r&&r.l!=null&&(r.dq||(r.et&&r.et.length))){hd.calls=hd.calls||{};hd.calls[r.l]={dq:!!r.dq,et:r.et||[],auto:!!r.dqAuto}}if(r){delete r.dq;delete r.et;delete r.dqAuto}}))});if(!d.id)d.id=newId();if(!d.meet)d.meet={name:'',date:''};if(d.lp==null)d.lp=false;return d}
+function fixMeet(d){(d.ev||[]).forEach((ev,i)=>{if((((d.events&&d.events.length)?d.events:DEF_EV)[i]||[])[1]==='d')return;(ev.heats||[]).forEach(hd=>(hd.res||[]).forEach(r=>{if(r&&r.l!=null&&(r.dq||(r.et&&r.et.length))){hd.calls=hd.calls||{};hd.calls[r.l]={dq:!!r.dq,et:r.et||[],auto:!!r.dqAuto}}if(r){delete r.dq;delete r.et;delete r.dqAuto}}))});if(!d.id)d.id=newId();if(!d.meet)d.meet={name:'',date:''};if(d.lp==null)d.lp=false;if(!d.events||!d.events.length)d.events=clone(DEF_EV);d.events=d.events.map(e=>[String(e[0]||'Event'),e[1]==='r'||e[1]==='d'?e[1]:'',e[2]!=null?+e[2]||0:(e[0]==='500 Freestyle'?20:0),Math.max(1,+e[3]||1)]);if(!d.dqr)d.dqr=clone(DEF_DQR);return d}
 function loadLib(){try{const L=JSON.parse(localStorage.getItem(LIBKEY));if(L&&L.meets){for(const k in L.meets)if(!okMeet(L.meets[k]))delete L.meets[k];else fixMeet(L.meets[k]);if(Object.keys(L.meets).length)return L}}catch(e){}
   const o=loadOld(),m=fixMeet(o||fresh());return{cur:m.id,meets:{[m.id]:m}}}
 let warned=false;
 function save(){S.updated=Date.now();LIB.meets[S.id]=S;LIB.cur=S.id;try{localStorage.setItem(LIBKEY,JSON.stringify(LIB))}catch(e){if(!warned){warned=true;toast('Could not save on this device')}}}
-let LIB=loadLib(),S=LIB.meets[LIB.cur]||Object.values(LIB.meets)[0],pending=null;
-function withMeet(m,fn){const keep=S;S=m;try{return fn()}finally{S=keep}}
-function openMeet(id){S=LIB.meets[id];S.view='sum';S.lp=false;save()}
-function addMeet(m){LIB.meets[m.id]=m;S=m;S.view='setup';save()}
-function sameSetup(){const n=fresh(),c=JSON.parse(JSON.stringify(S));['type','dn','lanes','scoring','teams','lt','lx','pairs'].forEach(k=>n[k]=c[k]);return n}
-function backupFile(){shareFile(new Blob([JSON.stringify({app:'swimscorer',meets:Object.values(LIB.meets)})],{type:'application/json'}),'swim-meets-backup-'+new Date().toISOString().slice(0,10)+'.json','application/json')}
-function restoreFile(f){const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result),list=(d.meets||[d]).filter(okMeet);if(!list.length)throw 0;list.forEach(m=>{fixMeet(m);LIB.meets[m.id]=m});save();toast(list.length+' meet'+(list.length>1?'s':'')+' restored');render()}catch(e){toast('That file is not a Swim Meet Scorer backup')}};rd.readAsText(f)}
+let LIB=loadLib(),S=LIB.meets[LIB.cur]||Object.values(LIB.meets)[0],pending=null;if(!LIB.tpls)LIB.tpls={};syncEV();
+let HST='',HSR=null,TPLNAME='';
+function withMeet(m,fn){const keep=S;S=m;syncEV();try{return fn()}finally{S=keep;syncEV()}}
+function openMeet(id){S=LIB.meets[id];syncEV();S.view='sum';S.lp=false;save()}
+function addMeet(m){LIB.meets[m.id]=m;S=m;syncEV();S.view='setup';save()}
+function sameSetup(){const n=fresh(),c=JSON.parse(JSON.stringify(S));['type','dn','lanes','scoring','rules','events','dqr','teams','lt','lx','pairs'].forEach(k=>{if(c[k]!==undefined)n[k]=c[k]});n.ev=blankEvFor(n.events);return n}
+function backupFile(){shareFile(new Blob([JSON.stringify({app:'swimscorer',meets:Object.values(LIB.meets),tpls:LIB.tpls||{}})],{type:'application/json'}),'swim-meets-backup-'+new Date().toISOString().slice(0,10)+'.json','application/json')}
+function restoreFile(f){const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);let nm=0,nt=0;
+  if(d.tpl){const t=fixTpl(d.tpl);if(t){LIB.tpls[t.id]=t;nt++}}
+  if(d.tpls)for(const k in d.tpls){const t=fixTpl(d.tpls[k]);if(t){LIB.tpls[t.id]=t;nt++}}
+  (d.meets||(d.ev?[d]:[])).filter(okMeet).forEach(m=>{fixMeet(m);LIB.meets[m.id]=m;nm++});
+  if(!nm&&!nt)throw 0;save();toast([nm?nm+' meet'+(nm>1?'s':''):'',nt?nt+' template'+(nt>1?'s':''):''].filter(Boolean).join(' and ')+' added');render()}catch(e){toast('That file is not a Swim Meet Scorer file')}};rd.readAsText(f)}
 
 
 const nT=()=>S.type==='dual'?2:S.dn;
@@ -244,8 +289,12 @@ const tname=t=>S.teams[t].n||('Team '+(t+1));
 const tcol=t=>t>=0?COLORS[S.teams[t].c]:'';
 const isRelay=i=>EV[i][1]==='r',isDive=i=>EV[i][1]==='d';
 const kind=i=>isDive(i)?'Diving':isRelay(i)?'Relay':'Individual';
-const table=i=>S.scoring===4?(isRelay(i)?[6,3,1,0]:[4,3,1,0]):(isRelay(i)?[8,4,2,0,0,0]:[6,4,3,2,1,0]);
-const cap=i=>isRelay(i)?2:(S.scoring===4?2:3);
+const PRESET={4:{ind:[4,3,1,0],rel:[6,3,1,0],ci:2,cr:2,xp:false},6:{ind:[6,4,3,2,1,0],rel:[8,4,2,0,0,0],ci:3,cr:2,xp:false}};
+const rules=()=>S.scoring==='c'&&S.rules?S.rules:(PRESET[S.scoring]||PRESET[6]);
+const scLabel=()=>S.scoring==='c'?'Custom scoring':S.scoring+'-Lane scoring';
+const rulesTxt=()=>{const r=rules();return `Individual ${r.ind.join('-')} · Relays ${r.rel.join('-')} · max ${r.ci} individuals and ${r.cr} relays score per team${r.xp?' · exhibition swimmers take a place':''}.`};
+const table=i=>isRelay(i)?rules().rel:rules().ind;
+const cap=i=>isRelay(i)?rules().cr:rules().ci;
 const cev=()=>S.ev[S.cur],ch=()=>{const e=cev();return e.heats[e.h]};
 const laneOf=(hd,l)=>hd.lanes&&hd.lanes[l]?hd.lanes[l]:{t:S.lt[l],x:!!S.lx[l]};
 const teamAt=(hd,l)=>{const t=laneOf(hd,l).t;return t>=0&&t<nT()?t:-1};
@@ -272,20 +321,20 @@ function groups(hd){const out=[];let g=-1,prev=-1;hd.res.forEach((r,k)=>{if(!r||
 function score(i,set){const ev=S.ev[i],hd=ev.heats[ev.sh]||ev.heats[0],T=table(i),C=cap(i),tot={},per={},cnt={},el=[];set.forEach(t=>tot[t]=0);
   groups(hd).forEach(o=>{const e=resolve(hd.res[o.k],hd);
     if(e.team<0||!set.includes(e.team)){per[o.k]='out';return}
-    if(e.exh){per[o.k]='exh';return}
+    if(e.exh){per[o.k]='exh';if(rules().xp)el.push({k:o.k,g:o.g,team:-1});return}
     cnt[e.team]=(cnt[e.team]||0)+1;if(cnt[e.team]>C){per[o.k]='cap';return}
     el.push({k:o.k,g:o.g,team:e.team})});
-  let pos=0;for(let a=0;a<el.length;){let b=a;while(b<el.length&&el[b].g===el[a].g)b++;const n=b-a;let sum=0;for(let p=pos;p<pos+n;p++)sum+=T[p]||0;const pts=sum/n;for(let c=a;c<b;c++){per[el[c].k]=pts;tot[el[c].team]+=pts}pos+=n;a=b}
+  let pos=0;for(let a=0;a<el.length;){let b=a;while(b<el.length&&el[b].g===el[a].g)b++;const n=b-a;let sum=0;for(let p=pos;p<pos+n;p++)sum+=T[p]||0;const pts=sum/n;for(let c=a;c<b;c++){if(el[c].team<0)continue;per[el[c].k]=pts;tot[el[c].team]+=pts}pos+=n;a=b}
   return{tot,per}}
 function totals(m){const t={};m.forEach(x=>t[x]=0);EV.forEach((_,i)=>{const s=score(i,m).tot;m.forEach(x=>t[x]+=s[x])});return t}
-function winner(i,hd){const g=groups(hd).filter(o=>o.place===1);if(!g.length)return'';return g.map(o=>{const r=hd.res[o.k],e=resolve(r,hd);return (r.l!=null?'Lane '+(r.l+1)+' · ':'')+(e.team>=0?tname(e.team):'Empty lane')+(e.exh?' (EXH)':'')}).join(' / ')+(g.length>1?' (tie)':'')}
+function winner(i,hd){const g=groups(hd).filter(o=>o.place===1);if(!g.length)return'';return g.map(o=>{const r=hd.res[o.k],e=resolve(r,hd);return (r.l!=null?'Lane '+(r.l+1)+' · ':'')+(e.team>=0?tname(e.team):'Empty lane')+(r.l!=null&&hd.names&&hd.names[r.l]?' ('+hd.names[r.l]+')':'')+(e.exh?' (EXH)':'')}).join(' / ')+(g.length>1?' (tie)':'')}
 const hasRes=ev=>ev.heats.some(h=>h.res.some(Boolean)||h.time);
 const dot=t=>`<span class="dot" style="--tc:${tcol(t)}"></span>`;
 const seg=(k,opts,cur)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
 const teamSeg=(act,l,cur)=>`<div class="seg sm" role="group">${Array.from({length:nT()},(_,t)=>`<button data-act="${act}" data-l="${l}" data-t="${t}" aria-pressed="${cur===t}" style="${cur===t?`background:${tcol(t)};color:#fff`:''}">${esc(tname(t))}</button>`).join('')}<button data-act="${act}" data-l="${l}" data-t="-1" aria-pressed="${cur<0}">Empty</button></div>`;
 
 function renderHead(){
-  $('#sub').textContent=(S.type==='dual'?'Dual Meet':'Double Dual')+' · '+S.lanes+' lanes · '+S.scoring+'-Lane scoring';
+  $('#sub').textContent=(S.type==='dual'?'Dual Meet':'Double Dual')+' · '+S.lanes+' lanes · '+scLabel();
   $('#boards').innerHTML=matchups().map(m=>{const t=totals(m);return `<div class="sb">${dot(m[0])}<span>${esc(tname(m[0]))}</span><span class="num">${fmt(t[m[0]])}</span><i>–</i><span class="num">${fmt(t[m[1]])}</span><span>${esc(tname(m[1]))}</span>${dot(m[1])}</div>`}).join('');
   $('#tabs').innerHTML=[['meets','Meets'],['setup','Meet setup'],['score','Score events'],['sum','Summary']].map(([v,l])=>`<button data-act="view" data-v="${v}" aria-pressed="${S.view===v}">${l}</button>`).join('');
 }
@@ -301,14 +350,15 @@ function viewSetup(){
     <span class="lbl">Meet type</span>${seg('type',[['dual','Dual Meet'],['double','Double Dual Meet']],S.type)}
     ${S.type==='double'?`<span class="lbl">Number of teams</span>${seg('dn',[[3,'3 teams'],[4,'4 teams']],S.dn)}`:''}
     <span class="lbl">Lanes in the pool</span>${seg('lanes',[[4,'4'],[5,'5'],[6,'6'],[8,'8'],[10,'10']],S.lanes)}
-    <span class="lbl">Team scoring</span>${seg('scoring',[[4,'4-Lane Scoring'],[6,'6-Lane Scoring']],S.scoring)}
-    <p class="hint">${t4?'Individual 4-3-1-0 · Relays 6-3-1-0 · max 2 individuals and 2 relays score per team.':'Individual 6-4-3-2-1-0 · Relays 8-4-2-0-0-0 · max 3 individuals and 2 relays score per team.'}</p>
+    <span class="lbl">Team scoring</span>${seg('scoring',[[4,'4-Lane'],[6,'6-Lane'],['c','Custom']],S.scoring)}
+    ${S.scoring==='c'?rulesEditor():`<p class="hint">${rulesTxt()}</p>`}
   </div>
   <div class="card"><h2>Teams</h2>${Array.from({length:nT()},(_,t)=>`<div class="trow"><input data-team="${t}" value="${esc(S.teams[t].n)}" aria-label="Team ${t+1} name" maxlength="24"><div class="sw">${COLORS.map((c,ci)=>`<button data-act="color" data-t="${t}" data-c="${ci}" style="--tc:${c}" aria-label="Color ${ci+1}" aria-pressed="${S.teams[t].c===ci}"></button>`).join('')}</div></div>`).join('')}
     ${S.type==='double'?`<span class="lbl">Matchups to score</span><div class="chips">${pairs.join('')}</div><p class="hint">Each matchup is scored as its own dual meet: only those two teams' swimmers are counted, in their order of finish.</p>`:''}
   </div></div>
   <div><div class="card"><h2>Lane assignments</h2><p class="hint" style="margin:0 0 10px">Tap the team that picked each lane. These are the default lanes for every event. You can change lanes for one event or heat on the scoring screen.</p><div class="lanes">${lanes}</div>
     <div class="acts">${S.type==='dual'?`<button class="btn" data-act="fill" data-m="odd">${esc(tname(0))} odd · ${esc(tname(1))} even</button><button class="btn" data-act="fill" data-m="even">${esc(tname(0))} even · ${esc(tname(1))} odd</button>`:''}<button class="btn" data-act="fill" data-m="clear">Clear lanes</button></div></div>
+  ${hsCard()}${eventsCard()}${dqrCard()}${tplCard()}
   <div class="card"><h2>More</h2><div class="acts"><button class="btn" data-act="clearall">Clear all results</button><button class="btn" data-act="newmeet">New meet</button><button class="btn" data-act="samemeet">New meet, same setup</button><button class="btn pri" data-act="go">Start scoring ›</button></div></div>
   </div></div>`;
 }
@@ -318,7 +368,7 @@ function viewScore(){
   const scoring=ev.h===ev.sh,per=scoring&&S.type==='dual'?score(i,[0,1]).per:null;
   const rail=EV.map((e,x)=>`<button data-act="ev" data-i="${x}" aria-pressed="${x===i}"><span class="n">${x+1}</span><span>${e[0]}${S.ev[x].heats.length>1?` <small>(${S.ev[x].heats.length} heats)</small>`:''}</span>${hasRes(S.ev[x])?`<span class="ck">✓</span>`:''}</button>`).join('');
   const rows=Array.from({length:n},(_,k)=>{const r=hd.res[k],o=gm[k];let who='<span class="empty">'+(dive?'Tap a team':'Tap a lane')+'</span>',col='',p='';
-    if(r){const e=resolve(r,hd);col=tcol(e.team);who=(r.l!=null?`Lane ${r.l+1}`:'Diver')+`<small>${e.team>=0?esc(tname(e.team)):'Empty lane'}${e.exh?' · Exhibition':''}${r.l!=null&&isPend(hd,r.l)?` · <span class="pc">DQ call${etOf(hd,r).length?': leg '+etOf(hd,r).slice().sort().join(', '):''}</span>`:etOf(hd,r).length?` · <span class="tf">${etTxt(etOf(hd,r))}</span>`:''}${o&&o.size>1?` · <span class="tf">Tie for ${ord(o.place)}</span>`:''}</small>`;
+    if(r){const e=resolve(r,hd);col=tcol(e.team);who=(r.l!=null?`Lane ${r.l+1}`:'Diver')+`<small>${e.team>=0?esc(tname(e.team)):'Empty lane'}${r.l!=null&&hd.names&&hd.names[r.l]?' · '+esc(hd.names[r.l]):''}${r.l!=null&&callOf(hd,r.l).dq&&callOf(hd,r.l).r?' · DQ: '+esc(callOf(hd,r.l).r):''}${e.exh?' · Exhibition':''}${r.l!=null&&isPend(hd,r.l)?` · <span class="pc">DQ call${callOf(hd,r.l).r?': '+esc(callOf(hd,r.l).r):etOf(hd,r).length?': leg '+etOf(hd,r).slice().sort().join(', '):''}</span>`:etOf(hd,r).length?` · <span class="tf">${etTxt(etOf(hd,r))}</span>`:''}${o&&o.size>1?` · <span class="tf">Tie for ${ord(o.place)}</span>`:''}</small>`;
       if(isDq(hd,r)){p='<span class="pts x">DQ</span>';who=`<s>${who}</s>`}
       else if(!scoring)p='<span class="pts m">EXH heat</span>';
       else if(per){const v=per[k];p=typeof v==='number'?`<span class="pts">${fmt(v)}</span>`:v==='exh'?'<span class="pts x">EXH</span>':v==='cap'?'<span class="pts m">Over limit</span>':'<span class="pts m">—</span>'}
@@ -344,9 +394,9 @@ function viewScore(){
     <div class="evhead"><div><h2>Event ${i+1} · ${EV[i][0]}</h2><div class="meta">${kind(i)} · scores ${T.join('-')} · max ${cap(i)} per team</div></div>
     <div class="nav"><button class="btn" data-act="prev"${i===0?' disabled':''} aria-label="Previous event">‹ Prev</button><button class="btn pri" data-act="next"${i===EV.length-1?' disabled':''}>Next ›</button></div></div>
     ${heatbar}
-    <div class="sheet"><div class="fin"><div class="card" style="padding:12px">${EV[i][0]==='500 Freestyle'?lapBox(hd):''}${dive?'':swBox(hd)}${scoring?'':`<div class="note">Heat ${ev.h+1} is an exhibition heat: results are recorded but no points are scored.</div>`}${hrow}${rows}${dive||!dqUnplaced(hd).length?'':`<div class="dqlist"><b>Disqualified</b>${dqUnplaced(hd).map(l=>{const t=teamAt(hd,l),c=callOf(hd,l);return `<div style="--tc:${tcol(t)}">Lane ${l+1} · ${esc(tname(t))}${(c.et||[]).length?' · '+etTxt(c.et):''}</div>`}).join('')}</div>`}${pendList(hd).length?`<div class="pnote">${pendList(hd).length} DQ call${pendList(hd).length>1?'s':''} to confirm: ${pendList(hd).map(l=>'Lane '+(l+1)).join(', ')}. Confirm or dismiss in the lane list after the race.</div>`:''}<div class="evpts">${evp}</div>${ctl}</div></div>
+    <div class="sheet"><div class="fin"><div class="card" style="padding:12px">${evLen(i)>0&&!dive?lapBox(hd):''}${dive?'':swBox(hd)}${scoring?'':`<div class="note">Heat ${ev.h+1} is an exhibition heat: results are recorded but no points are scored.</div>`}${hrow}${rows}${dive||!dqUnplaced(hd).length?'':`<div class="dqlist"><b>Disqualified</b>${dqUnplaced(hd).map(l=>{const t=teamAt(hd,l),c=callOf(hd,l);return `<div style="--tc:${tcol(t)}">Lane ${l+1} · ${esc(tname(t))}${(c.et||[]).length?' · '+etTxt(c.et):''}${c.r?' · '+esc(c.r):''}</div>`}).join('')}</div>`}${pendList(hd).length?`<div class="pnote">${pendList(hd).length} DQ call${pendList(hd).length>1?'s':''} to confirm: ${pendList(hd).map(l=>'Lane '+(l+1)).join(', ')}. Confirm or dismiss in the lane list after the race.</div>`:''}<div class="evpts">${evp}</div>${ctl}</div></div>
     ${dive?`<div class="pad"><h3>${selTxt}</h3><div class="keys">${keys}</div></div>`:lanesCard(i,hd,lpanel,selTxt,noLanes)}
-    </div></section></div>`;
+    </div></section></div>${dive?'':dqPicker(i,hd)}`;
 }
 
 const NUMW={one:1,won:1,two:2,to:2,too:2,tu:2,three:3,tree:3,free:3,four:4,for:4,fore:4,five:5,fife:5,six:6,sex:6,sicks:6,seven:7,eight:8,ate:8,nine:9,ten:10,tin:10};
@@ -379,9 +429,9 @@ function lanesCard(i,hd,lpanel,selTxt,noLanes){const rel=isRelay(i),gm={};groups
       :pend?`<span class="cf"><button class="cfm" data-act="lconf" data-l="${l}" aria-label="Confirm DQ for lane ${l+1}">Confirm</button><button class="dsm" data-act="ldis" data-l="${l}" aria-label="Dismiss DQ call for lane ${l+1}">✕</button></span>`
       :`<button class="dqb" data-act="ldq" data-l="${l}" aria-label="DQ call for lane ${l+1}">DQ</button>`;
     return `<div class="lr${c.dq?' isdq':pend?' ispend':''}${rel?'':' norel'}" style="--tc:${tcol(t)}">
-      <button class="lp${k>=0?' used':''}" data-act="pick" data-l="${l}" aria-label="Lane ${l+1} ${esc(tname(t))}: place in finish order"><b>${l+1}</b><span class="st"><span class="tn">${esc(tname(t))}</span><span class="sub">${tag?`<span class="pl">${tag}</span>`:''}${laneOf(hd,l).x?'<small>EXH</small>':''}${pend?'<small class="pq">DQ call</small>':''}</span></span></button>
+      <button class="lp${k>=0?' used':''}" data-act="pick" data-l="${l}" aria-label="Lane ${l+1} ${esc(tname(t))}: place in finish order"><b>${l+1}</b><span class="st"><span class="tn">${hd.names&&hd.names[l]?esc(hd.names[l]):esc(tname(t))}</span><span class="sub">${hd.names&&hd.names[l]?`<small class="tm">${esc(tname(t))}</small>`:''}${tag?`<span class="pl">${tag}</span>`:''}${laneOf(hd,l).x?'<small>EXH</small>':''}${pend?'<small class="pq">DQ call</small>':''}</span></span></button>
       ${rel?`<div class="cet">${[2,3,4].map(g=>`<button data-act="let" data-l="${l}" data-g="${g}" aria-pressed="${et.includes(g)}" aria-label="Lane ${l+1} early takeoff leg ${g}">${g}</button>`).join('')}</div>`:''}
-      <div class="dqcol">${dqc}</div></div>`}).join('');
+      <div class="dqcol">${dqc}</div>${c.dq||pend?`<button class="rsn" data-act="rpick" data-l="${l}">${c.r?'DQ: '+esc(c.r)+(c.w?' · '+esc(c.w):''):'+ Add DQ reason'}</button>`:''}</div>`}).join('');
   return `<div class="card lanes2">${noLanes?`<div class="note">No lanes are assigned yet. Set them in Meet setup or with Change lanes below.</div>`:''}<div class="vtop"><h3>${selTxt}</h3><button class="vbtn${S.vo?' on':''}" data-act="vo" aria-expanded="${!!S.vo}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-2.07A7 7 0 0 0 19 12h-2z"/></svg>Speak order</button></div>${voicePanel(hd)}
     <div class="lhd${rel?'':' norel'}"><span>Lane · tap for finish order</span>${rel?'<span>Early takeoff · leg</span>':''}<span>DQ call</span></div>${rows}
     <p class="hint" style="margin:8px 0 0">A DQ call still scores until you confirm it. Tap Confirm once the call is agreed, or ✕ to dismiss it.</p>${lpanel}</div>`}
@@ -393,8 +443,8 @@ function swBox(hd){const w=hd.sw||{},run=!!w.t0,ms=swEl(hd),stopped=!run&&ms>0,d
   <button class="swb${run?' stop':''}" data-act="sws" aria-label="${run?'Stop':'Start'} stopwatch">${run?'Stop':stopped?'Resume':'Start'}</button>
   <div class="swa"><button class="btn" data-act="swr"${run||!ms?' disabled':''}>Reset</button>
   ${stopped&&hd.time!==dg?`<button class="btn" data-act="swu">Use as winning time</button>`:''}</div></div>`}
-function lapBox(hd){const c=hd.laps||0,L=20;return `<div class="laps"><div class="lh"><b>Lap count · lead swimmer${S.ev[S.cur].heats.length>1?' · heat '+(S.ev[S.cur].h+1):''}</b><span>${c} of ${L} lengths · ${c<L?(L-c)+' to go':'done'}</span></div>
-  <div class="lgrid">${Array.from({length:L/2},(_,x)=>{const n=(x+1)*2;return `<button data-act="lap" data-n="${n}" aria-pressed="${n<=c}" class="${n===c+2?'next':''}" aria-label="${n} lengths completed">${n}</button>`}).join('')}</div>
+function lapBox(hd){const c=hd.laps||0,L=evLen(S.cur);return `<div class="laps"><div class="lh"><b>Lap count · lead swimmer${S.ev[S.cur].heats.length>1?' · heat '+(S.ev[S.cur].h+1):''}</b><span>${c} of ${L} lengths · ${c<L?(L-c)+' to go':'done'}</span></div>
+  <div class="lgrid">${Array.from({length:Math.floor(L/2)},(_,x)=>{const n=(x+1)*2;return `<button data-act="lap" data-n="${n}" aria-pressed="${n<=c}" class="${n===c+2?'next':''}" aria-label="${n} lengths completed">${n}</button>`}).join('')}</div>
   <p class="hint" style="margin:6px 0 0">Tap each even length as the lead swimmer completes it at the starting end. Tap the last one again to undo it.</p></div>`}
 function viewSum(){
   const m=matchups();
@@ -415,11 +465,11 @@ function addScript(src){return new Promise((ok,no)=>{const s=document.createElem
 function libs(){if(!libP)libP=addScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(()=>addScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')).catch(e=>{libP=null;throw e});return libP}
 function heatRows(i,hd,scoringHeat){const per=scoringHeat&&S.type==='dual'?score(i,[0,1]).per:null,gm={};groups(hd).forEach(o=>gm[o.k]=o);const out=[];
   hd.res.forEach((r,k)=>{if(!r)return;const e=resolve(r,hd),o=gm[k];let note=[],pts='';
-    const dq=isDq(hd,r),et=etOf(hd,r);if(dq)note.push('DQ');else if(r.l!=null&&isPend(hd,r.l))note.push('DQ call not confirmed');if(et.length)note.push(etTxt(et));if(e.exh)note.push('Exhibition');if(!scoringHeat)note.push('Exhibition heat');
+    const dq=isDq(hd,r),et=etOf(hd,r),cr=r.l!=null?callOf(hd,r.l):{},rs=cr.r?': '+cr.r+(cr.w?' ('+cr.w.toLowerCase()+')':''):'';if(dq)note.push('DQ'+rs);else if(r.l!=null&&isPend(hd,r.l))note.push('DQ call not confirmed'+rs);if(et.length)note.push(etTxt(et));if(e.exh)note.push('Exhibition');if(!scoringHeat)note.push('Exhibition heat');
     if(per&&!dq){const v=per[k];if(typeof v==='number')pts=fmt(v);else if(v==='cap')note.push('Over limit')}
     if(o&&o.size>1)note.push('Tie for '+ord(o.place));
-    out.push([dq?'DQ':o?(o.size>1?'T-'+ord(o.place):ord(o.place)):'',r.l!=null?String(r.l+1):'',e.team>=0?tname(e.team):'Empty lane',[...new Set(note)].join(', '),pts])});
-  if(!isDive(i))dqUnplaced(hd).forEach(l=>{const t=teamAt(hd,l),c=callOf(hd,l),n=['DQ'];if((c.et||[]).length)n.push(etTxt(c.et));if(laneOf(hd,l).x)n.push('Exhibition');out.push(['DQ',String(l+1),tname(t),n.join(', '),''])});
+    out.push([dq?'DQ':o?(o.size>1?'T-'+ord(o.place):ord(o.place)):'',r.l!=null?String(r.l+1):'',(e.team>=0?tname(e.team):'Empty lane')+(r.l!=null&&hd.names&&hd.names[r.l]?' - '+hd.names[r.l]:''),[...new Set(note)].join(', '),pts])});
+  if(!isDive(i))dqUnplaced(hd).forEach(l=>{const t=teamAt(hd,l),c=callOf(hd,l),n=['DQ'+(c.r?': '+c.r+(c.w?' ('+c.w.toLowerCase()+')':''):'')];if((c.et||[]).length)n.push(etTxt(c.et));if(laneOf(hd,l).x)n.push('Exhibition');out.push(['DQ',String(l+1),tname(t)+(hd.names&&hd.names[l]?' - '+hd.names[l]:''),n.join(', '),''])});
   return out.sort((a,b)=>(a[0]==='DQ')-(b[0]==='DQ'))}
 async function exportPdf(btn){
   btn.disabled=true;const old=btn.textContent;btn.textContent='Building PDF…';
@@ -430,7 +480,7 @@ async function exportPdf(btn){
   doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(title,M,52);
   doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(90);
   const dt=S.meet.date?new Date(S.meet.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'  |  ':'';
-  doc.text(dt+(S.type==='dual'?'Dual Meet':'Double Dual Meet')+'  |  '+S.lanes+' lanes  |  '+S.scoring+'-Lane Scoring',M,70);doc.setTextColor(0);
+  doc.text(dt+(S.type==='dual'?'Dual Meet':'Double Dual Meet')+'  |  '+S.lanes+' lanes  |  '+scLabel(),M,70);doc.setTextColor(0);
   const head={fillColor:blue,textColor:255,fontStyle:'bold'},m=matchups();
   doc.autoTable({startY:84,head:[['Final score','','']],body:m.map(p=>{const t=totals(p);return[tname(p[0])+' vs '+tname(p[1]),tname(p[0])+' '+fmt(t[p[0]]),tname(p[1])+' '+fmt(t[p[1]])]}),headStyles:head,styles:{fontSize:13,fontStyle:'bold',cellPadding:6},margin:{left:M,right:M}});
   const sh=['Event',...m.map(p=>tname(p[0]).slice(0,10)+' - '+tname(p[1]).slice(0,10)),isDive(0)?'':'Winning time','Winner'];
@@ -453,7 +503,7 @@ function viewMeets(){
   const list=Object.values(LIB.meets).sort((a,b)=>(b.meet.date||'').localeCompare(a.meet.date||'')||(b.updated||0)-(a.updated||0));
   const rows=list.map(m=>withMeet(m,()=>{const sc=matchups().map(p=>{const t=totals(p);return esc(tname(p[0]))+' '+fmt(t[p[0]])+' – '+fmt(t[p[1]])+' '+esc(tname(p[1]))}).join('<br>'),done=S.ev.filter(hasRes).length;
     const dt=S.meet.date?new Date(S.meet.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'No date';
-    return `<div class="mrow${m.id===LIB.cur?' cur':''}"><div><b>${esc(S.meet.name||'Untitled meet')}</b><small>${dt} · ${S.type==='dual'?'Dual':'Double Dual'} · ${done} of 12 events scored${m.id===LIB.cur?' · open now':''}</small><div class="msc">${sc}</div></div>
+    return `<div class="mrow${m.id===LIB.cur?' cur':''}"><div><b>${esc(S.meet.name||'Untitled meet')}</b><small>${dt} · ${S.type==='dual'?'Dual':'Double Dual'} · ${done} of ${S.ev.length} events scored${m.id===LIB.cur?' · open now':''}</small><div class="msc">${sc}</div></div>
       <div class="acts" style="margin:0"><button class="btn pri" data-act="open" data-id="${esc(m.id)}">Open</button><button class="btn" data-act="delmeet" data-id="${esc(m.id)}">Delete</button></div></div>`})).join('');
   return `<div class="card"><h2>Saved meets</h2><p class="hint" style="margin:0 0 12px">Every meet saves on this device as you score. Open a past meet to finish it or export its PDF from the Summary tab.</p>${rows}
     <div class="acts"><button class="btn pri" data-act="newmeet">+ New meet</button><button class="btn" data-act="samemeet">+ New meet, same teams and lanes</button></div></div>
@@ -464,9 +514,124 @@ function centerRail(old){const r=$('.rail');if(!r||!r.querySelector)return;const
   if(r.scrollWidth>r.clientWidth+2){if(old!=null)r.scrollLeft=old;const left=Math.max(0,a.offsetLeft-(r.clientWidth-a.offsetWidth)/2),smooth=old!=null&&Math.abs(left-old)>2&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
     try{r.scrollTo({left,behavior:smooth?'smooth':'auto'})}catch(e){r.scrollLeft=left}}
   else if(r.scrollHeight>r.clientHeight+2)r.scrollTop=Math.max(0,a.offsetTop-(r.clientHeight-a.offsetHeight)/2)}
+
+// ---------- templates ----------
+function tplOf(name){return{id:newId(),name:name||'My template',events:clone(EV),scoring:S.scoring,rules:S.rules?clone(S.rules):null,dqr:clone(S.dqr||DEF_DQR),lanes:S.lanes}}
+function fixTpl(t){if(!t||!Array.isArray(t.events)||!t.events.length)return null;t=clone(t);if(!t.id)t.id=newId();t.name=String(t.name||'Template');t.events=t.events.map(e=>[String(e[0]||'Event'),e[1]==='r'||e[1]==='d'?e[1]:'',+e[2]||0,Math.max(1,+e[3]||1)]);if(!t.dqr)t.dqr=clone(DEF_DQR);return t}
+function applyTpl(t,m){m.events=clone(t.events);m.scoring=t.scoring||6;m.rules=t.rules?clone(t.rules):null;m.dqr=clone(t.dqr||DEF_DQR);if(t.lanes)m.lanes=t.lanes;m.ev=blankEvFor(m.events);m.cur=0;m.box=0}
+const defTpl=()=>(LIB.deftpl&&LIB.tpls&&LIB.tpls[LIB.deftpl])||null;
+function fileOut(name,text,type){if(typeof shareFile==='function')return shareFile(new Blob([text],{type}),name,type);
+  const C=window.claude;(C&&C.use?C.use('downloads'):Promise.resolve(null)).then(dl=>{if(!dl){toast('Saving files is not available in this view');return}return dl.save({filename:name,data:text}).then(()=>toast('File saved'))}).catch(e=>{if(!(e&&e.code==='declined'))toast('Could not save the file')})}
+function rulesEditor(){const r=rules();return `<div class="rgrid"><label>Individual points<input data-rule="ind" value="${r.ind.join('-')}"></label><label>Relay points<input data-rule="rel" value="${r.rel.join('-')}"></label><label>Max individual scorers per team<input data-rule="ci" type="number" min="1" max="10" inputmode="numeric" value="${r.ci}"></label><label>Max relays scoring per team<input data-rule="cr" type="number" min="1" max="10" inputmode="numeric" value="${r.cr}"></label></div>
+  <button class="tog" data-act="xp" aria-pressed="${!!r.xp}">Exhibition swimmers take a scoring place</button><p class="hint">Points go 1st, 2nd, 3rd and so on, separated by dashes. Tied places split their points.</p>`}
+function eventsCard(){if(!S.eo)return `<div class="card"><h2>Events</h2><p class="hint" style="margin:0 0 10px">${EV.length} events. Change the names, order, type, lap counts and default number of heats.</p><button class="btn" data-act="eo">Edit events</button></div>`;
+  return `<div class="card"><h2>Events</h2><div class="evhd"><span>#</span><span>Event name</span><span>Type</span><span>Lengths</span><span>Heats</span><span></span></div>${EV.map((e,i)=>`<div class="evr"><span class="n">${i+1}</span><input data-evn="${i}" value="${esc(e[0])}" aria-label="Event ${i+1} name" maxlength="40"><select data-evt="${i}" aria-label="Event ${i+1} type"><option value=""${e[1]===''?' selected':''}>Individual</option><option value="r"${e[1]==='r'?' selected':''}>Relay</option><option value="d"${e[1]==='d'?' selected':''}>Diving</option></select><input data-evl="${i}" type="number" min="0" max="80" step="2" inputmode="numeric" value="${+e[2]||''}" placeholder="–" aria-label="Event ${i+1} lengths for the lap counter"><select data-evh="${i}" aria-label="Event ${i+1} default heats">${[1,2,3,4,5,6].map(n=>`<option${(+e[3]||1)===n?' selected':''}>${n}</option>`).join('')}</select><span class="evb"><button data-act="evmv" data-i="${i}" data-d="-1"${i?'':' disabled'} aria-label="Move event ${i+1} up">↑</button><button data-act="evmv" data-i="${i}" data-d="1"${i<EV.length-1?'':' disabled'} aria-label="Move event ${i+1} down">↓</button><button data-act="evdel" data-i="${i}" aria-label="Delete event ${i+1}">✕</button></span></div>`).join('')}
+  <p class="hint">Lengths turns on the lap counter for that event (20 for a 500 in a 25-yard pool). Heats sets how many heats each event starts with. Heat 1 is the scoring heat unless you change it.</p><div class="acts"><button class="btn" data-act="evadd">+ Add event</button><button class="btn" data-act="evdef">Standard events</button><button class="btn pri" data-act="eo">Done</button></div></div>`}
+function dqrCard(){if(!S.ro)return `<div class="card"><h2>DQ reasons</h2><p class="hint" style="margin:0 0 10px">The list you pick from when you mark a DQ call. Edit it to match your rulebook's wording.</p><button class="btn" data-act="ro">Edit DQ reasons</button></div>`;
+  const Rq=S.dqr||DEF_DQR;return `<div class="card"><h2>DQ reasons</h2><p class="hint" style="margin:0 0 10px">One reason per line. These are a starting point: match them to your rulebook.</p>${Object.keys(Rq).map(g=>`<label class="dqre"><b>${esc(g)}</b><textarea data-dqr="${esc(g)}" rows="${Math.max(3,Rq[g].length+1)}">${esc(Rq[g].join('\n'))}</textarea></label>`).join('')}<div class="acts"><button class="btn" data-act="dqrdef">Restore defaults</button><button class="btn pri" data-act="ro">Done</button></div></div>`}
+function tplCard(){const ts=Object.values(LIB.tpls||{}).sort((a,b)=>a.name.localeCompare(b.name));
+  return `<div class="card"><h2>Templates</h2><p class="hint" style="margin:0 0 10px">A template saves your events, scoring, DQ reasons and number of lanes, so a new meet starts ready to go. Send one to another official as a file.</p>
+  ${ts.length?ts.map(t=>`<div class="tplr"><div><b>${esc(t.name)}</b><small>${t.events.length} events · ${t.scoring==='c'?'custom scoring':esc(t.scoring)+'-lane scoring'}${LIB.deftpl===t.id?' · used for new meets':''}</small></div><div class="acts" style="margin:0"><button class="btn" data-act="tpluse" data-id="${esc(t.id)}">Use for this meet</button><button class="tog" data-act="tpldef" data-id="${esc(t.id)}" aria-pressed="${LIB.deftpl===t.id}">New meets</button><button class="btn" data-act="tplexp" data-id="${esc(t.id)}">Send</button><button class="btn" data-act="tpldel" data-id="${esc(t.id)}" aria-label="Delete template ${esc(t.name)}">✕</button></div></div>`).join(''):'<p class="empty" style="margin:0">No templates yet.</p>'}
+  <div class="trow" style="margin-top:12px"><input data-tplname value="${esc(TPLNAME)}" placeholder="Template name, e.g. My League 6-Lane" maxlength="40" aria-label="New template name"><button class="btn pri" data-act="tplsave">Save this setup</button></div>
+  <label class="btn" style="display:inline-flex;align-items:center">Import a template file<input type="file" accept=".json,application/json" data-restore hidden></label></div>`}
+
+// ---------- DQ reasons ----------
+function dqGroups(i){const n=String((EV[i]||[])[0]||'').toLowerCase(),rel=isRelay(i),Rq=S.dqr||DEF_DQR;let p=[];
+  if(/medley|\bim\b|individual/.test(n))p=['Freestyle','Backstroke','Breaststroke','Butterfly',rel?'Relay':'Individual Medley'];
+  else{if(/breast/.test(n))p.push('Breaststroke');if(/back/.test(n))p.push('Backstroke');if(/fly|butter/.test(n))p.push('Butterfly');if(/free/.test(n))p.push('Freestyle')}
+  if(rel&&!p.includes('Relay'))p.push('Relay');p=['Start',...p,'General'];const main=p.filter(g=>Rq[g]&&Rq[g].length);return{main,other:Object.keys(Rq).filter(g=>!main.includes(g)&&Rq[g].length)}}
+const RSYN={flutter:'alternating',alternate:'alternating',scissor:'scissors',dolphin:'butterfly',fly:'butterfly',rope:'line',walk:'walked',walking:'walked',stood:'walked',standing:'walked',jump:'false',early:'false',wrong:'order'};
+const RSTOP=new Set(['the','a','an','on','of','at','to','in','dq','was','for','and','with','lane','his','her','their','swimmer','did','he','she','they','it','is','that','had','has','i','saw','call']);
+function rWords(s){return String(s).toLowerCase().replace(/one[\s-]hand(ed)?/g,' onehand ').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w&&!RSTOP.has(w)&&!/^\d+$/.test(w)).map(w=>(RSYN[w]||w).replace(/(ing|ed|es|s)$/,'')).filter(Boolean)}
+function matchReasons(q,i){const qw=rWords(q);if(!qw.length)return[];const{main,other}=dqGroups(i),Rq=S.dqr||DEF_DQR,ql=String(q).toLowerCase(),hint=new Set();
+  if(/breast/.test(ql))hint.add('Breaststroke');if(/back/.test(ql))hint.add('Backstroke');if(/fly|butter/.test(ql))hint.add('Butterfly');if(/free/.test(ql))hint.add('Freestyle');if(/relay/.test(ql))hint.add('Relay');if(/medley|\bim\b/.test(ql))hint.add('Individual Medley');
+  const out=[];[...main,...other].forEach(g=>(Rq[g]||[]).forEach((r,ri)=>{const rw=rWords(r);if(!rw.length)return;let hit=0;rw.forEach(w=>{if(qw.some(x=>x===w||(x.length>3&&w.startsWith(x))||(w.length>3&&x.startsWith(w))))hit++});if(!hit)return;out.push({g,ri,r,s:hit/rw.length+hit*0.15+(main.includes(g)?0.25:0)+(hint.has(g)?0.4:0)})}));
+  return out.sort((a,b)=>b.s-a.s).slice(0,3)}
+function rsugHtml(i){const q=(S.rq||'').trim();if(!q)return'';const m=matchReasons(q,i);if(!m.length)return '<span class="empty">No match yet. Keep going, or pick from the list below.</span>';
+  return '<span class="hint" style="margin:0 4px 0 0">Best match:</span>'+m.map((x,k)=>`<button class="rb${k?'':' best'}" data-act="rset" data-g="${esc(x.g)}" data-ri="${x.ri}">${esc(x.r)} <small>${esc(x.g)}</small></button>`).join('')}
+function dqPicker(i,hd){const l=S.rp;if(l==null||l<0||l>=S.lanes)return'';const t=teamAt(hd,l),c=callOf(hd,l),Rq=S.dqr||DEF_DQR,{main,other}=dqGroups(i),w=S.rw||'';
+  const grp=g=>`<div class="rg"><b>${esc(g)}</b><div class="rbtns">${(Rq[g]||[]).map((r,ri)=>`<button class="rb${c.r===r?' on':''}" data-act="rset" data-g="${esc(g)}" data-ri="${ri}">${esc(r)}</button>`).join('')}</div></div>`;
+  return `<div class="pk" role="dialog" aria-modal="true" aria-label="DQ reason for lane ${l+1}" data-lane="${l}"><div class="pkb"><div class="pkh"><b style="--tc:${t>=0?tcol(t):'var(--line)'}">Lane ${l+1}${t>=0?' · '+esc(tname(t)):''}${hd.names&&hd.names[l]?' · '+esc(hd.names[l]):''}</b><button class="dsm" data-act="rclose" aria-label="Close">✕</button></div>
+  <p class="hint" style="margin:0 0 8px">DQ call marked. Add what you saw, or close this to add it later.</p>
+  <label class="vl" for="rin">Say or type what you saw (tap the keyboard microphone to speak)</label><input id="rin" data-rsay value="${esc(S.rq||'')}" placeholder="e.g. alternating kick at the turn" autocomplete="off" spellcheck="false" enterkeyhint="done">
+  <div id="rsug" class="rsug">${rsugHtml(i)}</div>
+  <div class="where"><span>Where:</span>${['Start','Turn','Finish','During swim'].map(x=>`<button class="tog" data-act="rwhere" data-w="${x}" aria-pressed="${w===x}">${x}</button>`).join('')}</div>
+  <div class="rlist">${main.map(grp).join('')}${other.length?(S.rall?other.map(grp).join(''):`<button class="btn" data-act="rall" style="margin-top:10px">Show all reasons</button>`):''}</div>
+  <div class="acts"><button class="btn pri" data-act="rnone">${c.r?'Done':'Keep DQ call without a reason'}</button>${c.r?`<button class="btn" data-act="rclear">Remove reason</button>`:''}</div></div></div>`}
+
+// ---------- heat sheet import ----------
+function hsCard(){return `<div class="card"><h2>Import heat sheet</h2><p class="hint" style="margin:0 0 8px">Fill in lanes, teams, swimmer names, heats and exhibition swimmers from a heat sheet. On iPhone or iPad, tap in the box and choose <b>Scan Text</b> to read a printed sheet with the camera, or paste text you copied from a photo (Live Text) or a PDF.</p>
+  <textarea data-hs rows="6" placeholder="Event 2  Girls 200 Yard Freestyle&#10;Heat 1 of 1&#10;1  Smith, Jane  SR  Maryvale  2:05.33" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(HST)}</textarea>
+  <div class="acts"><button class="btn pri" data-act="hsread" id="hsread"${HST.trim()?'':' disabled'}>Read heat sheet</button><label class="btn" style="display:inline-flex;align-items:center">Choose PDF<input type="file" accept="application/pdf,.pdf" data-hspdf hidden></label>${HST||HSR?'<button class="btn" data-act="hsclr">Clear</button>':''}</div>${HSR?hsReview():''}</div>`}
+function hsKey(name){const n=String(name).toLowerCase();return{rel:/relay/.test(n),dist:(n.match(/\b(25|50|100|200|400|500|800|1000|1500|1650)\b/)||[])[1]||'',
+  st:/div/.test(n)?'dv':/medley|\bim\b|individual/.test(n)?'im':/breast/.test(n)?'br':/back/.test(n)?'bk':/fly|butter/.test(n)?'fl':/free/.test(n)?'fr':'',
+  g:/girl|women|female/.test(n)?'g':/boy|\bmen\b|\bmale/.test(n)?'b':''}}
+function hsEntry(s,rel){let t=' '+s+' ';const exh=/\s[xX]\s?(\d{1,2}:)?\d{1,2}\.\d{2}/.test(t)||/\b(exh|exhibition)\b/i.test(t)||/\s[xX]\s?(NT|NS)(?=\s)/.test(t);
+  t=t.replace(/\s[xX]?\s?(\d{1,2}:)?\d{1,2}\.\d{2}[A-Za-z]?(?=\s)/g,' ').replace(/\s[xX]?\s?(NT|NS|SCR|DQ|DFS)(?=\s)/g,' ').replace(/\b(exh|exhibition)\b/ig,' ');
+  let name='',label='';
+  if(rel){label=t.replace(/\brelay\b/ig,' ');const lt=label.match(/\s'?([A-F])'?\s*$/);if(lt){label=label.slice(0,lt.index);name='Relay '+lt[1]}}
+  else{const nm=t.match(/^\s*([A-Z][A-Za-z'\-]+(?:\s(?:[A-Z][A-Za-z'\-]+|Jr\.?|III|II))*),\s*([A-Z][A-Za-z'\-]*)(?:\s[A-Z]\b\.?)?/);
+    if(nm){name=nm[2]+' '+nm[1];label=t.slice(nm[0].length)}else label=t;
+    label=(' '+label+' ').replace(/\s(FR|SO|JR|SR|Fr|So|Jr|Sr|\d{1,2})(?=\s)/g,' ')}
+  label=label.replace(/\s+/g,' ').replace(/^[\s\-–,.]+|[\s\-–,.]+$/g,'').trim();
+  return{name,label,exh}}
+function parseHS(text){const evs=[];let cur=null,heat=null;
+  String(text).split(/\r?\n/).forEach(raw=>{const line=raw.replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();if(!line)return;
+    const em=line.match(/^(?:event|evt|#)\s*#?\s*(\d{1,3})\b[\s.:)\-]*(.*)$/i);
+    if(em&&/(free|back|breast|fly|butter|medley|\bim\b|relay|div|yard|meter|metre|\b\d{2,4}\b)/i.test(em[2])){cur={num:+em[1],name:em[2].replace(/\bheat\b.*$/i,'').replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim(),heats:{}};evs.push(cur);const h2=em[2].match(/\bheat\s*(\d{1,2})/i);heat=h2?+h2[1]:null;return}
+    const hm=line.match(/^heat\s*(\d{1,2})\b/i)||(!/^\d{1,2}\s/.test(line)&&line.match(/\bheat\s*(\d{1,2})\b/i));
+    if(hm){heat=+hm[1];return}
+    const lm=line.match(/^(\d{1,2})(?:\s+|\.\s*)(\S.*)$/);if(!lm||!cur)return;const lane=+lm[1];if(lane<1||lane>10)return;
+    const hk=heat||1;cur.heats[hk]=cur.heats[hk]||{};const en=hsEntry(lm[2],/relay/i.test(cur.name));if(en.name||en.label)cur.heats[hk][lane]=en});
+  return evs.filter(e=>Object.keys(e.heats).length)}
+function guessTeam(label){const L=String(label).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();if(!L)return -1;let best=-1,bs=0;
+  for(let t=0;t<nT();t++){const n=tname(t).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(),w=n.split(' ').filter(Boolean),ini=w.map(x=>x[0]).join(''),Lc=L.replace(/\s/g,'');let s=0;
+    if(L===n)s=10;else if(L.includes(n)||n.includes(L))s=6;else if(ini.length>1&&Lc===ini)s=5;else if(w.some(x=>x.length>2&&L.split(' ').includes(x)))s=4;else if(ini.length>1&&Lc.startsWith(ini))s=3;
+    if(s>bs){bs=s;best=t}}return best}
+function hsMatch(evs){const used=new Set();return evs.map(e=>{const k=hsKey(e.name);if(k.st==='dv')return -1;let best=-1,bs=-1;
+  EV.forEach((a,i)=>{const q=hsKey(a[0]),rel=a[1]==='r';if(a[1]==='d'||rel!==k.rel)return;if(k.st&&q.st&&k.st!==q.st)return;if(k.g&&q.g&&k.g!==q.g)return;
+    const s=(k.dist&&k.dist===q.dist?3:0)+(k.st&&k.st===q.st?2:0)+(k.g&&k.g===q.g?1:0)-(used.has(i)?10:0);if(s>bs){bs=s;best=i}});
+  if(bs<2)best=-1;if(best>=0)used.add(best);return best})}
+const hsMaxLane=Rr=>Math.max(0,...Rr.evs.flatMap(e=>Object.values(e.heats).flatMap(x=>Object.keys(x).map(Number))));
+function hsReview(){const Rr=HSR,nE=Rr.evs.length,nH=Rr.evs.reduce((a,e)=>a+Object.keys(e.heats).length,0),nS=Rr.evs.reduce((a,e)=>a+Object.values(e.heats).reduce((b,x)=>b+Object.keys(x).length,0),0),mx=hsMaxLane(Rr),labels=Object.keys(Rr.map);
+  const chip=en=>{const t=Rr.map[en.label];return {ok:t!=null&&t>=0,t}};
+  return `<div class="hsr"><p style="margin:0 0 8px"><b>Found ${nE} event${nE===1?'':'s'}, ${nH} heat${nH===1?'':'s'} and ${nS} entr${nS===1?'y':'ies'}.</b>${mx>S.lanes?` Lanes go up to ${mx}, so the pool will be set to ${[4,5,6,8,10].find(n=>n>=mx)||10} lanes.`:''}</p>
+  <span class="lbl">Teams on the heat sheet</span>${labels.length?labels.map((l,x)=>`<div class="hsm"><span>${esc(l)}</span><select data-hsmap="${x}" aria-label="Team for ${esc(l)}">${Array.from({length:nT()},(_,t)=>`<option value="${t}"${Rr.map[l]===t?' selected':''}>${esc(tname(t))}</option>`).join('')}<option value="-1"${Rr.map[l]<0?' selected':''}>Not in this meet</option></select></div>`).join(''):'<p class="hint">No team names found.</p>'}
+  <span class="lbl">Events</span>${Rr.evs.map((e,x)=>`<div class="hse"><div><b>Sheet event ${e.num}</b> · ${esc(e.name)}</div><select data-hsev="${x}" aria-label="Meet event for sheet event ${e.num}"><option value="-1">Skip this event</option>${EV.map((a,i)=>a[1]==='d'?'':`<option value="${i}"${Rr.to[x]===i?' selected':''}>${i+1}. ${esc(a[0])}</option>`).join('')}</select>
+    ${Object.keys(e.heats).sort((a,b)=>a-b).map(hn=>`<div class="hsh"><small>Heat ${hn}</small>${Object.keys(e.heats[hn]).sort((a,b)=>a-b).map(ln=>{const en=e.heats[hn][ln],c=chip(en);return `<span class="hsc" style="--tc:${c.ok?tcol(c.t):'var(--line)'}"><b>${ln}</b>${esc(en.name||en.label||'?')}${en.exh?' <i>EXH</i>':''}${c.ok?'':' <i>no team</i>'}</span>`}).join('')}</div>`).join('')}</div>`).join('')}
+  <p class="hint">Check the team and event matches, then apply. Diving isn't imported. Events that already have results will have their heats replaced.</p><div class="acts"><button class="btn pri" data-act="hsapply">Apply to this meet</button><button class="btn" data-act="hsclr">Cancel</button></div></div>`}
+let pdfP=null;const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function pdfLib(){if(!pdfP)pdfP=addScript(PDFJS+'pdf.min.js').then(()=>{const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';return L}).catch(e=>{pdfP=null;throw e});return pdfP}
+async function readPdf(f){toast('Reading PDF…');try{const L=await pdfLib(),doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,out=[];
+  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),rows=[];
+    tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const x=it.transform[4],y=it.transform[5];let row=rows.find(r=>Math.abs(r.y-y)<3);if(!row){row={y,items:[]};rows.push(row)}row.items.push({x,s:it.str})});
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.items.sort((a,b)=>a.x-b.x).map(z=>z.s).join('  ')))}
+  HST=out.join('\n');HSR=null;render();toast('PDF loaded. Tap Read heat sheet.')}catch(e){toast('Could not read that PDF. Try copying its text and pasting it instead.')}}
+
+// ---------- extra change/input handling ----------
+function onChange2(t){const d=t.dataset;let rr=true;
+  if(d.rule){if(!S.rules)S.rules=clone(rules());if(d.rule==='ind'||d.rule==='rel'){const a=t.value.split(/[^0-9.]+/).filter(Boolean).map(Number);if(a.length)S.rules[d.rule]=a}else S.rules[d.rule]=Math.max(1,Math.min(10,parseInt(t.value,10)||1))}
+  else if(d.evn!=null){EV[+d.evn][0]=t.value.trim()||'Event'}
+  else if(d.evt!=null){const i=+d.evt,was=EV[i][1]==='d',now=t.value==='d';EV[i][1]=t.value;if(was!==now&&hasRes(S.ev[i])){S.ev[i]=blankEvFor([EV[i]])[0];toast('Results for this event were cleared, because diving is scored differently')}}
+  else if(d.evl!=null){EV[+d.evl][2]=Math.max(0,parseInt(t.value,10)||0)}
+  else if(d.evh!=null){const i=+d.evh,n=+t.value;EV[i][3]=n;if(!hasRes(S.ev[i])){S.ev[i].heats=Array.from({length:n},()=>blankHeat());S.ev[i].h=0;S.ev[i].sh=0}}
+  else if(d.dqr!=null){S.dqr=S.dqr||clone(DEF_DQR);S.dqr[d.dqr]=t.value.split('\n').map(s=>s.trim()).filter(Boolean);rr=false}
+  else if(d.hsmap!=null&&HSR){HSR.map[Object.keys(HSR.map)[+d.hsmap]]=+t.value}
+  else if(d.hsev!=null&&HSR){HSR.to[+d.hsev]=+t.value}
+  else if(d.hspdf!=null){if(t.files&&t.files[0])readPdf(t.files[0]);return}
+  else return;
+  save();if(rr)render()}
+function onInput2(t){const d=t.dataset;
+  if(d.hs!=null){HST=t.value;const b=document.getElementById('hsread');if(b)b.disabled=!HST.trim();return true}
+  if(d.tplname!=null){TPLNAME=t.value;return true}
+  if(d.evn!=null){EV[+d.evn][0]=t.value;save();return true}
+  if(d.rsay!=null){S.rq=t.value;const q=t.value.toLowerCase(),w=/\bturn/.test(q)?'Turn':/finish|\bend\b|\bwall at the end/.test(q)?'Finish':/\bstart/.test(q)&&!/false start/.test(q)?'Start':'';
+    if(w){S.rw=w;document.querySelectorAll('[data-act=rwhere]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===w)))}const s=document.getElementById('rsug');if(s)s.innerHTML=rsugHtml(S.cur);return true}
+  return false}
+
 function render(){const rl=$('.rail'),old=rl&&rl.querySelector?rl.scrollLeft:null;renderHead();$('#app').innerHTML=S.view==='meets'?viewMeets():S.view==='setup'?viewSetup():S.view==='score'?viewScore():viewSum();if(S.view==='sum')libs().catch(()=>{});if(S.view==='score')centerRail(old)}
 function firstEmpty(){const hd=ch(),n=nBoxes(S.cur,hd);for(let k=0;k<n;k++)if(!hd.res[k])return k;return 0}
-function openEv(i){if(i<0||i>=EV.length)return;S.cur=i;S.box=0;S.box=firstEmpty();S.view='score';S.lp=false;S.vo=false;S.vtxt='';scrollTo({top:0})}
+function openEv(i){if(i<0||i>=EV.length)return;S.cur=i;S.box=0;S.box=firstEmpty();S.view='score';S.lp=false;S.vo=false;S.vtxt='';S.rp=null;scrollTo({top:0})}
 function ask(text,yes,fn){$('#mtext').textContent=text;$('#myes').textContent=yes;$('#myes').className='btn '+(yes==='Share / Save'?'pri':'danger');pending=fn;$('#modal').hidden=false}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),1600)}
 function cleanLanes(){S.ev.forEach((ev,i)=>{if(isDive(i))return;ev.heats.forEach(hd=>{hd.res=hd.res.map(r=>r&&r.l<S.lanes?r:null).slice(0,S.lanes);hd.tie=hd.tie.slice(0,S.lanes)})});if(S.box>=S.lanes)S.box=0}
@@ -485,19 +650,19 @@ function pick(b){const hd=ch(),k=S.box;
 function act(a,b){const d=b.dataset,ev=cev(),hd=ch();
   switch(a){
   case'view':S.view=d.v;if(d.v==='score')S.box=Math.min(S.box,nBoxes(S.cur,hd)-1);break;
-  case'set':S[d.k]=d.k==='type'?d.v:+d.v;if(d.k==='lanes')cleanLanes();break;
+  case'set':{const v=d.k==='type'?d.v:d.v==='c'?'c':+d.v;if(d.k==='scoring'&&v==='c'&&!S.rules)S.rules=clone(rules());S[d.k]=v;if(d.k==='lanes')cleanLanes();break}
   case'color':S.teams[+d.t].c=+d.c;break;
   case'lt':S.lt[+d.l]=+d.t;break;
   case'lx':S.lx[+d.l]=!S.lx[+d.l];break;
   case'fill':S.lt=S.lt.map((_,l)=>d.m==='clear'?-1:((l%2===0)===(d.m==='odd')?0:1));break;
   case'pair':S.pairs[d.p]=S.pairs[d.p]===false;break;
   case'go':openEv(S.cur);break;
-  case'newmeet':addMeet(fresh());render();return;
+  case'newmeet':addMeet(fresh(defTpl()));render();return;
   case'samemeet':addMeet(sameSetup());toast('New meet with the same teams and lanes');render();return;
   case'open':openMeet(d.id);render();scrollTo({top:0});return;
-  case'delmeet':{const m=LIB.meets[d.id];ask(`Delete "${m.meet.name||'Untitled meet'}"${m.meet.date?' ('+m.meet.date+')':''}? This cannot be undone.`,'Delete meet',()=>{delete LIB.meets[d.id];if(S.id===d.id){const rest=Object.values(LIB.meets).sort((a,b)=>(b.updated||0)-(a.updated||0));S=rest[0]||fresh();S.view='meets'}});return}
+  case'delmeet':{const m=LIB.meets[d.id];ask(`Delete "${m.meet.name||'Untitled meet'}"${m.meet.date?' ('+m.meet.date+')':''}? This cannot be undone.`,'Delete meet',()=>{delete LIB.meets[d.id];if(S.id===d.id){const rest=Object.values(LIB.meets).sort((a,b)=>(b.updated||0)-(a.updated||0));S=rest[0]||fresh(defTpl());syncEV();S.view='meets'}});return}
   case'backup':backupFile();return;
-  case'clearall':ask('Clear the results, heats and times of all 12 events? Your setup stays.','Clear all',()=>{S.ev=blankEv();S.box=0});return;
+  case'clearall':ask(`Clear the results, heats and times of all ${EV.length} events? Your setup stays.`,'Clear all',()=>{S.ev=blankEv();S.box=0});return;
   case'clrev':ask(`Clear the results and time for ${ev.heats.length>1?'heat '+(ev.h+1)+' of ':''}event ${S.cur+1}?`,'Clear',()=>{hd.res=[];hd.tie=[];hd.time='';hd.calls={};hd.laps=0;S.box=0});return;
   case'ev':openEv(+d.i);break;
   case'prev':openEv(S.cur-1);break;
@@ -513,10 +678,10 @@ function act(a,b){const d=b.dataset,ev=cev(),hd=ch();
   case'dq':{const r=hd.res[S.box];if(r){r.dq=!r.dq;if(r.dq)hd.tie[S.box]=false}break}
   case'dqk':{const k=+d.k,r=hd.res[k];if(r){r.dq=!r.dq;r.dqAuto=false;if(r.dq)hd.tie[k]=false}break}
   case'et':{const r=hd.res[+d.k],g=+d.g;if(r){r.et=r.et||[];const x=r.et.indexOf(g);if(x>=0)r.et.splice(x,1);else{r.et.push(g);if(!r.dq){r.dq=true;r.dqAuto=true;hd.tie[+d.k]=false}}if(!r.et.length&&r.dqAuto){r.dq=false;r.dqAuto=false}}break}
-  case'ldq':{const c=setCall(hd,+d.l);c.p=true;c.pm=true;break}
+  case'ldq':{const c=setCall(hd,+d.l);c.p=true;c.pm=true;S.rp=+d.l;S.rq='';S.rw=c.w||'';S.rall=false;break}
   case'let':{const l=+d.l,g=+d.g,c=setCall(hd,l);c.et=c.et||[];const x=c.et.indexOf(g);if(x>=0)c.et.splice(x,1);else c.et.push(g);if(!c.dq)c.p=c.et.length>0||!!c.pm;break}
   case'lconf':{const l=+d.l,c=setCall(hd,l);c.dq=true;c.p=false;const k=hd.res.findIndex(r=>r&&r.l===l);if(k>=0){hd.tie[k]=false;if(hd.tie[k+1])hd.tie[k+1]=false}break}
-  case'ldis':{const c=setCall(hd,+d.l);c.p=false;c.pm=false;c.et=[];break}
+  case'ldis':{const c=setCall(hd,+d.l);c.p=false;c.pm=false;c.et=[];c.r='';c.w='';break}
   case'lundo':{const c=setCall(hd,+d.l);c.dq=false;c.p=true;c.pm=true;break}
   case'sws':{const w=hd.sw=hd.sw||{acc:0,t0:null},now=Date.now();if(w.t0){w.acc+=now-w.t0;w.t0=null;if(!hd.time)hd.time=msDigits(w.acc)}else w.t0=now;break}
   case'swr':hd.sw={acc:0,t0:null};break;
@@ -524,6 +689,32 @@ function act(a,b){const d=b.dataset,ev=cev(),hd=ch();
   case'vo':S.vo=!S.vo;break;
   case'vclr':S.vtxt='';break;
   case'vuse':{const{out}=parseSpoken(S.vtxt,hd);if(!out.length)return;hd.res=out.map(o=>({l:o.l}));hd.tie=out.map(o=>!!o.tie);S.vo=false;S.vtxt='';S.box=out.length<nBoxes(S.cur,hd)?out.length:0;toast('Finish order filled in. Check it, then confirm any DQ calls.');break}
+  case'xp':if(!S.rules)S.rules=clone(rules());S.rules.xp=!S.rules.xp;break;
+  case'eo':S.eo=!S.eo;break;
+  case'ro':S.ro=!S.ro;break;
+  case'evadd':EV.push(['New event','',0,1]);S.ev.push(blankEvFor([EV[EV.length-1]])[0]);break;
+  case'evmv':{const i=+d.i,j=i+(+d.d);if(j<0||j>=EV.length)return;[EV[i],EV[j]]=[EV[j],EV[i]];[S.ev[i],S.ev[j]]=[S.ev[j],S.ev[i]];S.cur=0;S.box=0;break}
+  case'evdel':{const i=+d.i;if(EV.length<2){toast('A meet needs at least one event');return}ask(`Delete event ${i+1}, ${EV[i][0]}${hasRes(S.ev[i])?', and its results':''}?`,'Delete event',()=>{EV.splice(i,1);S.ev.splice(i,1);S.cur=Math.min(S.cur,EV.length-1);S.box=0});return}
+  case'evdef':ask("Replace this meet's events with the standard 12 events? All results will be cleared.",'Use standard events',()=>{S.events=clone(DEF_EV);syncEV();S.ev=blankEv();S.cur=0;S.box=0});return;
+  case'dqrdef':ask('Restore the default DQ reasons? Your edits to the list will be lost.','Restore',()=>{S.dqr=clone(DEF_DQR)});return;
+  case'tplsave':{const t=tplOf(TPLNAME.trim()||S.meet.name||'My template');LIB.tpls[t.id]=t;TPLNAME='';toast('Template "'+t.name+'" saved');break}
+  case'tpluse':{const t=LIB.tpls[d.id];if(!t)return;const busy=S.ev.some(hasRes);ask(`Use "${t.name}" for this meet? Its events, scoring and DQ reasons replace this meet's${busy?', and results are cleared':''}.`,'Use template',()=>{applyTpl(t,S);syncEV()});return}
+  case'tpldef':LIB.deftpl=LIB.deftpl===d.id?null:d.id;break;
+  case'tplexp':{const t=LIB.tpls[d.id];if(t)fileOut((t.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'swim')+'-template.json',JSON.stringify({app:'swimscorer-template',tpl:t}),'application/json');return}
+  case'tpldel':{const t=LIB.tpls[d.id];if(!t)return;ask(`Delete the template "${t.name}"? Meets made from it are not affected.`,'Delete',()=>{delete LIB.tpls[d.id];if(LIB.deftpl===d.id)LIB.deftpl=null});return}
+  case'hsread':{const evs=parseHS(HST);if(!evs.length){toast('No events found. Each event should start with "Event" and its number.');return}const labels=[...new Set(evs.flatMap(e=>Object.values(e.heats).flatMap(x=>Object.values(x).map(y=>y.label))))].filter(Boolean),map={};labels.forEach(l=>map[l]=guessTeam(l));HSR={evs,map,to:hsMatch(evs)};break}
+  case'hsapply':{const Rr=HSR;if(!Rr)return;const doIt=()=>{const mx=hsMaxLane(Rr);if(mx>S.lanes)S.lanes=[4,5,6,8,10].find(n=>n>=mx)||10;let n=0;
+    Rr.evs.forEach((e,x)=>{const i=Rr.to[x];if(i==null||i<0||!S.ev[i]||isDive(i))return;const ev=S.ev[i];
+      ev.heats=Object.keys(e.heats).sort((a,b)=>a-b).map(hn=>{const hh=blankHeat(),H=e.heats[hn];hh.lanes=Array.from({length:10},(_,l)=>{const en=H[l+1];if(!en)return{t:-1,x:false};const t=Rr.map[en.label];return{t:t>=0?t:-1,x:!!en.exh}});hh.names={};Object.keys(H).forEach(ln=>{if(H[ln].name)hh.names[ln-1]=H[ln].name});return hh});ev.h=0;ev.sh=0;n++});
+    HSR=null;HST='';S.box=0;toast(n+' event'+(n===1?'':'s')+' set up from the heat sheet')};
+    if(Rr.to.some(i=>i>=0&&S.ev[i]&&hasRes(S.ev[i]))){ask('Some of these events already have results. Replace their heats with the heat sheet?','Replace',doIt);return}doIt();break}
+  case'hsclr':HST='';HSR=null;break;
+  case'rpick':S.rp=+d.l;S.rq='';S.rw=callOf(hd,+d.l).w||'';S.rall=false;break;
+  case'rset':{const Rq=S.dqr||DEF_DQR,c=setCall(hd,S.rp);c.r=(Rq[d.g]||[])[+d.ri]||'';c.g=d.g;c.w=S.rw||'';if(!c.dq){c.p=true;c.pm=true}S.rp=null;toast('DQ call: '+c.r);break}
+  case'rwhere':{S.rw=S.rw===d.w?'':d.w;if(callOf(hd,S.rp).r)setCall(hd,S.rp).w=S.rw;break}
+  case'rall':S.rall=true;break;
+  case'rnone':case'rclose':S.rp=null;break;
+  case'rclear':{const c=setCall(hd,S.rp);c.r='';c.w='';c.g='';break}
   case'lap':{const n=+d.n;hd.laps=hd.laps===n?n-2:n;break}
   case'clrbox':hd.res[S.box]=null;hd.tie[S.box]=false;break;
   case'lp':S.lp=!S.lp;break;
@@ -543,8 +734,9 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 (function tick(){try{const d=document.getElementById('swd');if(d&&S.view==='score'){const hd=ch();if(hd.sw&&hd.sw.t0)d.textContent=fmtMs(swEl(hd))}}catch(e){}requestAnimationFrame(tick)})();
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.team!=null){S.teams[+t.dataset.team].n=t.value.trim()||('Team '+(+t.dataset.team+1));save();render()}
-  else if(t.dataset.restore!=null&&t.files[0])restoreFile(t.files[0])});
-document.addEventListener('input',e=>{const t=e.target;
+  else if(t.dataset.restore!=null&&t.files[0])restoreFile(t.files[0]);
+  else onChange2(t)});
+document.addEventListener('input',e=>{const t=e.target;if(onInput2(t))return;
   if(t.dataset.team!=null){S.teams[+t.dataset.team].n=t.value;save();renderHead()}
   else if(t.dataset.voice!=null){S.vtxt=t.value;const p=document.getElementById('vprev'),u=document.getElementById('vuse');if(p)p.innerHTML=voicePrev(ch());if(u)u.disabled=!parseSpoken(S.vtxt,ch()).out.length}
   else if(t.dataset.meet){S.meet[t.dataset.meet]=t.value;save()}
